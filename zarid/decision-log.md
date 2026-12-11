@@ -54,3 +54,23 @@ No blanket approval is granted to the remaining modules, addons, protocols, paym
 - DFINITY and GERAM-ICP source repositories are evaluation sources, not automatically trusted dependencies. Review exact revision, license, maintenance, security, and compatibility before adoption.
 - Banking, payment, card, trade-finance, and cross-border capabilities are feasibility targets subject to partner, legal, licensing, sanctions, AML/KYC, and geographic checks.
 - No implementation or production change is authorized by architecture approval alone; implementation needs separate scoped approval.
+
+## ADR-007 — Canonical final.zip baseline
+Status: Approved as the project baseline, based on the user's explicit direction and verified archive identity.
+
+The sole canonical archive is the previously supplied and fully reviewed `final.zip`, served at `https://zarid.ir/final.zip` and located on the server at `/var/www/zarid-download/final.zip`. Verified size: 93,470,232 bytes; 53,159 ZIP entries; SHA-256: `2f8fd2ae59d2d87bf77f09026bdcb8db11d399523bf4df544d144a4e5a36dddf`; ZIP integrity: PASS. The earlier snapshot archive is not a replacement baseline. Do not repeat full archive analysis unless the hash changes or the user requests it. No parallel project structure or roadmap may be introduced.
+
+## ADR-008 — ZAR-specific product architecture
+Status: Approved as target scope; individual financial products and integrations remain subject to separate legal, technical, partner and production approval.
+
+ZARID's target product domains include ZAR-denominated accounts and FX, ledger/treasury/reconciliation, ICP/ICRC, NFID/Internet Identity, merchant payments, ZAR crowdfunding, decentralized investment funds, GERAM RWA/NFT profit-sharing and credit certificates, international ZAR transfers, ZAR FX/bank-account propositions, insured ZAR wallets, cards through licensed partners, and trade finance. A product is ZAR-native only when ZAR materially determines its accounting, asset, liquidity, settlement, risk or commercial function. No product claim implies backing, redemption, insurance, bank deposit, card acceptance or legal ownership without enforceable contracts and evidence.
+
+## ADR-009 — Source-of-truth and staged delivery discipline
+Status: Approved.
+
+The final.zip archive defines the existing application structure; `architecture-final.md` defines the canonical target architecture and roadmap. Preserve Bicrypto Core where safe, implement ZARID-specific capabilities in its extension/domain layer, and use a modular monolith with strict boundaries. All work must map to an existing archive path/module and an approved roadmap item. The 12 integrated workstreams are a coordinated discovery/design structure, not authorization to launch all domains within 12 weeks. Production changes remain separately gated.
+
+## ADR-010 — ZAR and ICP deployment safety
+Status: Approved as a hard control.
+
+Previously supplied ZAR technical metadata (ICRC-1/2/3, 3 decimals, zero stated fee, stated supply, legacy Canister ID) must be verified against authoritative Canister/source evidence before use. The recorded `mainnet_deployment_authorized=false` remains a stop condition. No mainnet deployment, migration, mint/burn, controller change or production token operation without separate explicit authorization.
