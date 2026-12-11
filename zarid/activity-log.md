@@ -22,6 +22,16 @@ This file records material documentation and architecture actions in chronologic
 - Architecture document commit: `79ce90323627f23162d3a60bb885a6ca32e5a4f8`.
 - Verification: created the new file through the repository contents API; follow-up repository read-back is required to confirm final path/content.
 
+
+## 2026-12-12 — Read-only audit scope approved and documented
+
+- Added `zarid/operations/read-only-audit-plan.md`.
+- Defined the approved read-only scope across deployment/version provenance, runtime topology, source/API/permissions, database schema, financial flows, ICP/NFID, exchanges/payments, security, backups, and operations.
+- Defined evidence classifications, severity levels, required outputs, and strict no-write/no-restart/no-transaction/no-secret-disclosure controls.
+- Audit execution has not occurred. No SSH/remote-shell execution capability is established in this ChatGPT session; the document explicitly records this limitation.
+- Documentation-only change. No application source code, deployment configuration, production service, wallet, ledger, customer data, or secrets were changed.
+- Commit: `7516bc222bc115cf9e5ff2949d9662f8d4777d3b`.
+
 ## Recording policy
 
 For each subsequent action, record:
