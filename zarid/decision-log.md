@@ -74,3 +74,13 @@ The final.zip archive defines the existing application structure; `architecture-
 Status: Approved as a hard control.
 
 Previously supplied ZAR technical metadata (ICRC-1/2/3, 3 decimals, zero stated fee, stated supply, legacy Canister ID) must be verified against authoritative Canister/source evidence before use. The recorded `mainnet_deployment_authorized=false` remains a stop condition. No mainnet deployment, migration, mint/burn, controller change or production token operation without separate explicit authorization.
+
+
+## ADR-011 — Market growth, commercial distribution and developer ecosystem
+Status: Approved as a target-architecture requirement; implementation and activation remain separately gated.
+
+ZARID shall include market intelligence, marketing/campaign operations, CRM, sales, customer success, partner/agency management, referral/commission administration, growth analytics and a governed developer ecosystem (portal, sandbox, APIs/SDKs, webhooks, certification and product directory/marketplace) as first-class logical domains. These capabilities integrate with the modular monolith and existing identity, compliance, payments, ledger and analytics boundaries.
+
+MLM is not presumed lawful or enabled. Referral and multi-level compensation are separate plan types; MLM remains disabled until jurisdiction-specific legal review, transparent plan design, anti-pyramid/fraud controls and separate explicit approval. Commissions are liabilities calculated by a dedicated domain and posted only through approved ledger commands. Agents, agencies and developers receive no custody, treasury, signing or ledger-write authority. Market success is measured by verified, reconciled ZAR utility and repeat usage, not vanity metrics.
+
+This ADR authorizes documentation and design only, not implementation, campaigns, recruitment, partner activation, commission payments, grants, marketplace publication or production API issuance.
