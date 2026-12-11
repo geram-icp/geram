@@ -59,3 +59,14 @@ Never record credentials, private keys, access tokens, customer personal data, o
 - Architecture commit: `2ee213f5ca52cf00f08737dce997c8d802f88b8d`.
 - Decision-log commit: `eb173a31c4ccff3878fd6d2f7df86e1008d9dba7`.
 - Verification status: write operations returned successful commit identifiers; final read-back verification is the next check.
+
+## 2026-12-12 — Controlled implementation backlog created
+
+- Added `zarid/implementation-backlog.md` as an execution register subordinate to `architecture-final.md`; it is not a parallel architecture or application structure.
+- Established P0 integrity/safety, P1 foundation, P2 product enablement and P3 expansion priorities.
+- Created task IDs ZB-001 through ZB-010, ZB-101 through ZB-107, ZB-201 through ZB-207 and ZB-301 through ZB-306, with evidence requirements, dependencies, priority and status.
+- Defined P0/P1 exit gates, implementation readiness criteria, acceptance evidence and change-control requirements.
+- Marked the archive identity check complete using the verified `final.zip` SHA-256. Production audit, source provenance, ledger, reconciliation, authorization, backup and security evidence remain not started or partial; no production state is assumed.
+- Immediate next action: execute the approved sanitized read-only production audit. No remediation or production change is included.
+- Documentation-only change. No application source, final.zip, production configuration, services, database, wallets, ledger, customer data or secrets were changed.
+- Backlog commit: `ad0bc940556189b337ca5c9c39ee336a630f1cb8`.
