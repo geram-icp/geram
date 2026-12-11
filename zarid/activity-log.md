@@ -90,3 +90,10 @@ Never record credentials, private keys, access tokens, customer personal data, o
 - Amended zarid/architecture-final.md and recorded ADR-011 in zarid/decision-log.md.
 - Explicitly separated ordinary referrals from MLM; MLM remains disabled pending jurisdiction-specific legal review and separate activation approval. Commission obligations must pass through approved ledger commands; agents/developers have no custody or ledger-write authority.
 - Documentation/design baseline only. No application source, deployment configuration, production service, database, wallet, ledger, campaign, partner, commission, customer data or secrets were changed.
+
+
+## 2026-12-12 — Market growth and developer ecosystem backlog registered
+
+- Added MG-001 through MG-009 to zarid/implementation-backlog.md, covering market/CRM, sales, partner/agency, referral/commission, developer portal/sandbox, API/SDK/webhooks/certification, marketplace/grants, growth analytics and legal/privacy/claims controls.
+- MLM and commission activation remain gated; this backlog entry is planning only and does not authorize implementation or commercial launch.
+- Backlog commit: d34628da87f270af790820a45bfcc5dce711d1f8.
