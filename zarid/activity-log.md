@@ -81,3 +81,12 @@ Never record credentials, private keys, access tokens, customer personal data, o
 - Documentation-only change. No application source, archive, deployment configuration, production service, database, wallet, ledger, customer data or secrets were changed.
 - Target architecture document commit: `88bd5313b9fcd6e9aad40cffa4e950b8a1e628f5`.
 - Read-back verification completed: the target document and activity-log entry were fetched from `main`; the target document contains all 17 sections and TZA-001 through TZA-010.
+
+
+## 2026-12-12 — Market growth, commercial operations and developer ecosystem added to target architecture
+
+- Added zarid/market-growth-and-developer-ecosystem-architecture.md defining market intelligence, marketing/campaigns, CRM, sales, customer success, channel/agency/partner management, referral and conditional MLM controls, developer portal/sandbox/API/SDK/webhook/certification, product marketplace, ecosystem grants, attribution, KPIs and legal/privacy/anti-fraud safeguards.
+- Extended zarid/target-system-architecture.md with a first-class commercial-growth and developer-ecosystem domain section and a link to the detailed specification.
+- Amended zarid/architecture-final.md and recorded ADR-011 in zarid/decision-log.md.
+- Explicitly separated ordinary referrals from MLM; MLM remains disabled pending jurisdiction-specific legal review and separate activation approval. Commission obligations must pass through approved ledger commands; agents/developers have no custody or ledger-write authority.
+- Documentation/design baseline only. No application source, deployment configuration, production service, database, wallet, ledger, campaign, partner, commission, customer data or secrets were changed.
