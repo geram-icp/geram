@@ -80,4 +80,4 @@ Never record credentials, private keys, access tokens, customer personal data, o
 - Preserved the canonical `final.zip` identity and all existing architecture constraints, including ICP-first design, double-entry ledger authority, one-active-Spot-provider rule, Chart Engine boundary, EcoSystem Core pending status, CBI banknote RSS rule, and no unapproved mainnet or production operations.
 - Documentation-only change. No application source, archive, deployment configuration, production service, database, wallet, ledger, customer data or secrets were changed.
 - Target architecture document commit: `88bd5313b9fcd6e9aad40cffa4e950b8a1e628f5`.
-- Read-back verification pending.
+- Read-back verification completed: the target document and activity-log entry were fetched from `main`; the target document contains all 17 sections and TZA-001 through TZA-010.
