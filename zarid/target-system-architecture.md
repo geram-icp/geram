@@ -537,3 +537,12 @@ Start with **TZA-001 and TZA-002 together**: map the actual archive's existing m
 - Update `implementation-backlog.md` only when task scope, dependency, priority, evidence, or status materially changes.
 - A documentation commit is not an implementation milestone.
 - No production change, customer-asset operation, provider activation, mainnet action, or financial transaction is authorized by this document.
+
+
+## 18. Market growth, commercial operations and developer ecosystem
+
+The target architecture includes a dedicated commercial-growth and ecosystem capability layer. It is not an external afterthought. The detailed domain boundaries, workflows, roles, data entities, APIs, KPIs, legal controls and design work packages are specified in [market-growth-and-developer-ecosystem-architecture.md](market-growth-and-developer-ecosystem-architecture.md).
+
+The logical module catalogue is extended by Market Intelligence & Strategy; Brand, Content & Communications; Campaign & Growth Operations; CRM & Lead Management; Sales & Deal Management; Channel, Agency & Partner Management; Referral & Commission Administration (with MLM disabled pending jurisdiction-specific legal review and separate approval); Customer Onboarding & Success; Developer Relations & Ecosystem (portal, sandbox, SDKs, API catalog, webhooks and certification); Product/Integration Marketplace; Ecosystem Grants; and Growth Analytics & Attribution.
+
+These domains may initially reside in the modular monolith. They must use shared identity, compliance, payment, ledger, notification and analytics contracts; they cannot create independent customer balances or bypass financial controls. Commercial agents and developers receive no custody, signing, treasury or ledger-write authority. The architecture distinguishes verified ZAR utility and settled economic activity from registrations, referral counts, speculative token transfers or vanity metrics.
