@@ -11,6 +11,17 @@ This file records material documentation and architecture actions in chronologic
 - Recorded the target architecture baseline, approved decisions, and pending EcoSystem Core review.
 - No application source code, deployment configuration, production service, wallet, ledger, customer data, or secrets were changed.
 
+
+## 2026-12-12 — Consolidated final architecture blueprint
+
+- Added `zarid/architecture-final.md`.
+- Consolidated the target ZARID architecture, current-state evidence classification, keep/correct/improve/build-from-scratch decisions, financial core, ICP/NFID model, exchange and market boundaries, product domains, security/compliance controls, roadmap, preliminary person-week estimates, team assumptions, release gates, and KPIs.
+- Preserved prior approval boundaries: EcoSystem Core remains pending; other addons and financial products require individual approval; architecture documentation does not authorize implementation or production changes.
+- Current-state statements are explicitly marked as preliminary findings from prior product-documentation and archive review, not a fresh production/source audit.
+- Documentation-only change. No application source code, deployment configuration, production service, wallet, ledger, customer data, or secrets were changed.
+- Architecture document commit: `79ce90323627f23162d3a60bb885a6ca32e5a4f8`.
+- Verification: created the new file through the repository contents API; follow-up repository read-back is required to confirm final path/content.
+
 ## Recording policy
 
 For each subsequent action, record:
