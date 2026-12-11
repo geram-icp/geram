@@ -1,0 +1,108 @@
+# ZARID Implementation Backlog and Execution Control
+
+**Date:** 2026-12-12  
+**Status:** Initial controlled backlog; planning/documentation only  
+**Canonical architecture:** [architecture-final.md](../architecture-final.md)  
+**Canonical application archive:** `https://zarid.ir/final.zip`  
+**Canonical archive SHA-256:** `2f8fd2ae59d2d87bf77f09026bdcb8db11d399523bf4df544d144a4e5a36dddf`
+
+> This is an execution register subordinate to the canonical architecture, not a second architecture or a replacement project structure. The reviewed `final.zip` remains the sole baseline for application paths and modules. This backlog does not authorize production changes.
+
+## 1. Operating rules
+
+1. Every task must map to a canonical architecture section and, before code work, to an exact path/module inside the reviewed archive.
+2. Do not repeat the complete archive review unless its SHA-256 changes or the user requests it.
+3. Do not treat archive presence, package presence, a UI screen, compiled route, vendor document or configuration flag as proof of operational capability.
+4. Production actions require separate, explicit approval and a tested rollback plan.
+5. No direct writes to another domain's tables. Financial workflows require idempotency, state machines, balanced double-entry postings and reconciliation.
+6. Any unknown is recorded as UNKNOWN, not ABSENT.
+7. Work may proceed in parallel only where dependencies and production safety permit.
+
+## 2. Priority definitions
+
+- **P0 — Integrity and safety:** customer assets, source provenance, authorization, financial correctness, backups/recovery.
+- **P1 — Foundation:** ledger, treasury, reconciliation, ICP/ICRC, identity and core ZAR account.
+- **P2 — Product enablement:** FX, payments, merchant, market data and exchange adapters.
+- **P3 — Expansion:** crowdfunding, funds, GERAM RWA, cards, international corridors and trade finance.
+
+## 3. First execution cycle — P0
+
+| ID | Task | Required evidence / deliverable | Dependency | Priority | Status |
+|---|---|---|---|---|---|
+| ZB-001 | Lock canonical archive identity | Confirmed path, size, SHA-256 and ZIP integrity; no repeat full review | Complete | P0 | DONE |
+| ZB-002 | Map deployed release to source provenance | Host release path, deployed version, source commit, build provenance, lockfile and artifact mapping | Authorized read-only audit | P0 | NOT STARTED |
+| ZB-003 | Map application modules and API surface | Existing archive paths mapped to frontend, backend, APIs, permissions and domains | Prior archive review; targeted lookups only | P0 | PARTIAL |
+| ZB-004 | Trace balance mutation paths | Every deposit, withdrawal, transfer, trade, fee and adjustment code path; identify posting authority | ZB-002, ZB-003 | P0 | NOT STARTED |
+| ZB-005 | Establish ledger control assessment | Journal model, debit/credit invariants, reversals, idempotency, transaction states and audit trail | ZB-004 | P0 | NOT STARTED |
+| ZB-006 | Establish liability/asset reconciliation assessment | Customer liabilities vs bank, exchange, Canister and custodian assets; exception workflow | ZB-004, ZB-005 | P0 | NOT STARTED |
+| ZB-007 | Verify access and withdrawal authorization | Role/permission matrix, step-up approval, limits, dual control, recovery and audit evidence | ZB-002, ZB-003 | P0 | NOT STARTED |
+| ZB-008 | Backup and recovery readiness | Backup inventory, age, integrity evidence, restore-test evidence, RPO/RTO gaps | Authorized read-only audit | P0 | NOT STARTED |
+| ZB-009 | Security baseline | TLS metadata, exposed ports, file permissions, secret-handling evidence, dependency risk and incident controls | Authorized read-only audit | P0 | NOT STARTED |
+| ZB-010 | Source-of-truth and build governance | Canonical source repository, reproducible build process, CI artifact provenance and release procedure | ZB-002 | P0 | NOT STARTED |
+
+**P0 exit gate:** no unresolved critical risk to customer assets, no unexplained balance mutation path, a credible liability/asset reconciliation design, understood production source provenance, and evidence-backed backup/recovery readiness. This is an assessment gate; it does not itself authorize remediation.
+
+## 4. Foundation cycle — P1
+
+| ID | Task | Required evidence / deliverable | Dependency | Priority | Status |
+|---|---|---|---|---|---|
+| ZB-101 | Define ZARID ledger target model | Account classes, chart of accounts, journal schema, posting rules, reversals, idempotency and audit invariants | P0 assessment | P1 | PLANNED |
+| ZB-102 | Define asset and treasury registry | Asset identifiers, precision, network, custody location, legal claim, reserve classification and limits | ZB-101 | P1 | PLANNED |
+| ZB-103 | Define reconciliation engine | Source adapters, snapshots, matching rules, tolerances, exception queues and sign-off | ZB-101, ZB-102 | P1 | PLANNED |
+| ZB-104 | Verify ICP/ICRC source and Canister contracts | Repo/tag/license, Candid, Canister IDs, standards, transaction verification and test environment | P0 provenance | P1 | PLANNED |
+| ZB-105 | Design NFID/II identity linking | Principal/customer mapping, recovery, unlink, step-up and transaction authorization separation | ZB-007 | P1 | PLANNED |
+| ZB-106 | Define ZAR account lifecycle | Account creation, holds, pending/available/settled states, fees, statements and closure | ZB-101, ZB-102 | P1 | PLANNED |
+| ZB-107 | Define operational controls and dashboards | Reconciliation status, provider exposure, queue age, failed transactions, incident and audit dashboards | ZB-103 | P1 | PLANNED |
+
+**P1 exit gate:** target ledger and reconciliation controls are reviewed; ICP and identity flows pass non-production end-to-end tests; mainnet remains disabled unless separately authorized.
+
+## 5. Product cycle — P2
+
+| ID | Task | Required evidence / deliverable | Dependency | Priority | Status |
+|---|---|---|---|---|---|
+| ZB-201 | CBI ZAR reference-rate adapter | Official CBI ETS ZAR اسکناس RSS, separate buy/sell values, timestamps, stale-feed behavior and no-estimation rule | ZB-101, ZB-102 | P2 | PLANNED |
+| ZB-202 | Executable FX quote and settlement | Separate indicative reference vs executable quote, liquidity source, expiry, fees and settlement proof | ZB-201, treasury controls | P2 | PLANNED |
+| ZB-203 | Payment and merchant flow design | Deposit/withdrawal/transfer/checkout/refund/chargeback states, idempotency and partner settlement | P1 gates | P2 | PLANNED |
+| ZB-204 | Exchange adapter certification | Binance/KuCoin/XT adapters, one-active-provider guard, order lifecycle and reconciliation | ZB-103, ZB-107 | P2 | PLANNED |
+| ZB-205 | XT conditional readiness review | Legal/geographic eligibility, customer liabilities, asset reconciliation, settlement plan and operational test evidence | ZB-204 | P2 | PENDING APPROVAL |
+| ZB-206 | Chart Engine integration boundary | Controlled market-data API/stream, no order/ledger/custody authority | ZB-204 | P2 | PLANNED |
+| ZB-207 | EcoSystem Core independent assessment | Matching, order lifecycle, pricing, fees, wallet isolation, ledger, partial fills, recovery and reconciliation | ZB-101, ZB-103 | P2 | PENDING APPROVAL |
+
+## 6. Expansion cycle — P3
+
+| ID | Task | Required evidence / deliverable | Dependency | Priority | Status |
+|---|---|---|---|---|---|
+| ZB-301 | ZAR crowdfunding | Issuer eligibility, investor suitability, escrow/segregation, allocation and disclosures | P1/P2 gates | P3 | PLANNED |
+| ZB-302 | Decentralized investment funds | Fund governance, custody, valuation, NAV, subscriptions, redemptions and reporting | ZB-301 | P3 | PLANNED |
+| ZB-303 | GERAM RWA/NFT certificates | Enforceable rights, issuer, asset evidence, custody, valuation, servicing and profit distribution | Legal and P1 gates | P3 | PLANNED |
+| ZB-304 | Insured ZAR wallet proposition | Insurer, covered risk, policyholder/beneficiary, limits, exclusions, premium and claims evidence | Partner/legal approval | P3 | PENDING APPROVAL |
+| ZB-305 | Card program | Licensed issuer, processor, scheme approval, settlement and geographic eligibility | Partner/legal approval | P3 | PENDING APPROVAL |
+| ZB-306 | International corridors and trade finance | Country/counterparty sanctions and licensing review, shipment/trade documents, FX and settlement proof | P1/P2 gates | P3 | PENDING APPROVAL |
+
+## 7. Definition of ready for implementation
+
+A backlog item may move from PLANNED to READY only when all are recorded:
+
+- exact archive path/module and relevant source files;
+- current-state behavior supported by evidence;
+- target behavior and acceptance criteria;
+- API/data contract and domain owner;
+- security, privacy, financial and legal impact assessment;
+- migration/backward compatibility and rollback plan;
+- unit, integration, failure/recovery and reconciliation tests;
+- non-production validation plan;
+- explicit approval where required.
+
+A task may move to DONE only with evidence links, test results, reviewer and release reference. Documentation completion is not implementation completion.
+
+## 8. Immediate next action
+
+Execute the approved sanitized read-only production audit using a controlled PuTTY/JAM package or authorized read-only connector. Begin with deployment/source provenance, runtime topology, route/permission inventory, schema metadata, financial mutation paths, backups and security. No automatic remediation is part of this step.
+
+## 9. Planning estimates
+
+The architecture-level estimates remain preliminary: core platform and controlled pilot approximately 90–140 person-weeks; broader international ecosystem approximately 150–250 additional person-weeks. These are not delivery commitments. Re-estimate only after P0 evidence and exact module mapping. A 12-week coordinated discovery/design cycle is not a promise to implement or launch all product domains in 12 weeks.
+
+## 10. Change control
+
+Changes to this backlog must preserve the canonical archive, architecture invariants, approved decisions and release gates. Any change to archive identity, active Spot provider policy, financial authority, mainnet authorization or production release scope requires a dated decision-log entry and any required explicit user approval.
