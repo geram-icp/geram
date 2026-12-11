@@ -649,3 +649,14 @@ No feature may be called "existing and operational" based only on documentation,
 ## J. Supersession and governance
 
 This amendment is part of `architecture-final.md` and must be read with Sections 1–16. If an earlier generic statement conflicts with a specific binding control in this amendment, the more specific control in this amendment prevails. The previously approved decisions in `decision-log.md` remain in force. Any change to the canonical archive hash, architecture invariants, provider selection, financial controls, roadmap gates or production authorization requires a new dated decision-log entry and explicit approval where applicable.
+
+
+## Architecture Amendment — 2026-12-12: Market growth and developer ecosystem
+
+The ZARID target architecture explicitly includes market development and commercial distribution as first-class domains alongside financial, product and infrastructure domains. This includes market intelligence, brand/content, campaigns, CRM, sales pipeline, customer onboarding and success, partner/agency management, referral and commission administration, and privacy-aware growth analytics.
+
+A dedicated developer ecosystem is also in scope: developer portal, project workspaces, scoped API credentials, sandbox/test assets, versioned APIs and SDKs, webhooks, integration certification, technical support, product directory/marketplace and ecosystem grants.
+
+Referral and MLM capabilities must be architecturally distinguishable. A basic referral mechanism does not imply authorization for multi-level compensation. MLM remains disabled pending jurisdiction-specific legal review, transparent plan terms, anti-pyramid safeguards, independent approval and separate explicit activation approval. No commission may be based solely on recruitment, unverified signups, speculative token appreciation or fictitious volume. Commission obligations must pass through approved ledger commands; commercial users have no financial posting or custody authority.
+
+All marketing and sales claims require an approved evidence-backed claims process. ZAR adoption KPIs must measure real, reconciled utility and repeat economic activity, not registrations or raw token transfer counts. See [market-growth-and-developer-ecosystem-architecture.md](market-growth-and-developer-ecosystem-architecture.md) for the detailed target specification. This amendment is documentation-only and does not authorize campaigns, recruitment, commission payments, production APIs, partner activation or source-code changes.
