@@ -106,3 +106,22 @@ The architecture-level estimates remain preliminary: core platform and controlle
 ## 10. Change control
 
 Changes to this backlog must preserve the canonical archive, architecture invariants, approved decisions and release gates. Any change to archive identity, active Spot provider policy, financial authority, mainnet authorization or production release scope requires a dated decision-log entry and any required explicit user approval.
+
+
+## 11. Market growth and developer ecosystem design workstream
+
+The following design packages are added as planning items. They are not implementation or launch authorization. They should be sequenced after the relevant P0/P1 controls and can proceed as documentation/discovery where no production access is required.
+
+| ID | Task | Required evidence / deliverable | Dependency | Priority | Status |
+|---|---|---|---|---|---|
+| MG-001 | Market, campaign and CRM domain map | Segment/use-case model, consent, attribution, campaign controls and archive mapping | Architecture baseline; P0 privacy/security evidence | P2 | PLANNED |
+| MG-002 | Sales pipeline and onboarding handoff | Opportunity stages, pricing/claims approvals, contract and customer-success handoff | MG-001 | P2 | PLANNED |
+| MG-003 | Partner and agency lifecycle | Due diligence, beneficial ownership, territory/scope, access roles, certification and offboarding | P0 authorization/compliance assessment | P2 | PLANNED |
+| MG-004 | Referral and commission engine | Versioned plans, verified qualifying events, calculation, reversals, disputes, ledger payable interface; MLM remains disabled | P1 ledger; jurisdiction-specific legal review | P2 | PENDING APPROVAL |
+| MG-005 | Developer portal and sandbox | Developer/project identity, scoped credentials, test assets, environment separation and usage controls | P0 security; API inventory | P2 | PLANNED |
+| MG-006 | API, SDK, webhook and certification architecture | Versioned API catalog, SDK lifecycle, signature/idempotency tests, integration certification | MG-005; P0 source/security evidence | P2 | PLANNED |
+| MG-007 | Product marketplace and ecosystem grants | Listing policy, review, grants governance, milestones, conflicts and disbursement controls | MG-003, MG-006; legal review | P3 | PLANNED |
+| MG-008 | Growth attribution and dashboards | KPI dictionary, cohorts, funnel, anti-fraud and privacy-aware analytics | MG-001, MG-003, MG-005 | P2 | PLANNED |
+| MG-009 | Legal, privacy and marketing-claims matrix | Jurisdiction-by-jurisdiction controls for campaigns, referrals/MLM, agencies, APIs and products | MG-001 through MG-008 | P0/P2 gate | PLANNED |
+
+MG-004 cannot progress to implementation or activation without separate approval. MLM requires independent jurisdiction-specific legal review; a single-level referral plan must remain distinguishable from any multi-level plan. Commission accruals and payouts must use approved ledger posting commands. No marketing claim, partner activity, grant or production API may bypass the relevant release gates.
