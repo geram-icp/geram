@@ -44,3 +44,18 @@ For each subsequent action, record:
 - Verification performed and outstanding limitations
 
 Never record credentials, private keys, access tokens, customer personal data, or other secrets in this directory.
+
+## 2026-12-12 — Canonical architecture amendment based on latest user requirements
+
+- Updated the existing canonical document `zarid/architecture-final.md`; no parallel architecture document or replacement project structure was created.
+- Integrated the verified server-side `final.zip` identity with the previously reviewed archive: 93,470,232 bytes, 53,159 entries, SHA-256 `2f8fd2ae59d2d87bf77f09026bdcb8db11d399523bf4df544d144a4e5a36dddf`, ZIP integrity PASS.
+- Clarified that the earlier snapshot archive is not the canonical project baseline and that the full archive review should not be repeated unless its hash changes or the user asks.
+- Added binding architecture invariants for Bicrypto Core preservation, ZARID extension layer, modular monolith, ICP-first infrastructure, NFID/Internet Identity separation, authoritative double-entry ledger, asset/backing distinction and no unapproved production operations.
+- Expanded the ZARID product-domain architecture for ZAR accounts/FX, merchant services, ICP/ICRC, crowdfunding, decentralized funds, GERAM RWA/NFT certificates, international transfers, insured wallet propositions, cards through licensed partners and trade finance.
+- Reaffirmed conditional Binance/KuCoin/XT single-active Spot-provider selection, Chart Engine presentation/analysis-only scope, and EcoSystem Core pending/not approved status.
+- Added source/repository discipline, the ZAR necessity test, UI/operations standards, 12 coordinated workstreams, feature classification rules and staged delivery gates.
+- Updated `zarid/decision-log.md` with ADR-007 through ADR-010.
+- Documentation-only change. No final.zip, application source, deployment configuration, production service, database, wallet, ledger, customer data or secrets were changed.
+- Architecture commit: `2ee213f5ca52cf00f08737dce997c8d802f88b8d`.
+- Decision-log commit: `eb173a31c4ccff3878fd6d2f7df86e1008d9dba7`.
+- Verification status: write operations returned successful commit identifiers; final read-back verification is the next check.
