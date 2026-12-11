@@ -257,8 +257,7 @@ Use only as chart and technical-analysis UI. Market data must come from controll
 
 ### 7.2 IRR ↔ ZAR and domestic payments
 - Official reference-rate display with timestamp and buy/sell separation.
-- Executable conversion only when authorized liquidity and settlement route exist.
-- Domestic bank/payment connectivity only through legally authorized institutions and permitted interfaces.
+- Executable conversion only when authorized liquidity and settlement route exist.- Domestic bank/payment connectivity only through legally authorized institutions and permitted interfaces.
 - Reconciliation of payment instructions, callbacks, reversals, refunds, and settlement.
 
 **Action:** Build the quote/conversion and payment orchestration domains; connect providers only after legal and commercial approval.
@@ -517,8 +516,7 @@ The highest-value sequence is:
 2. Create the complete feature inventory and label each item: verified active, present but unverified, broken/incomplete, absent, or not approved.
 3. Trace the full deposit-to-ledger-to-withdrawal lifecycle for each currently enabled asset and provider.
 4. Approve the ZARID ledger and asset/backing model.
-5. Implement reconciliation, treasury separation, and withdrawal risk controls.
-6. Prove ICP/ICRC end-to-end and NFID/II identity linking in a non-production environment.
+5. Implement reconciliation, treasury separation, and withdrawal risk controls.6. Prove ICP/ICRC end-to-end and NFID/II identity linking in a non-production environment.
 7. Deliver ZAR accounts and authorized payment flows.
 8. Only then expand into merchant, markets, investments, RWA, cards, and international corridors.
 
@@ -534,3 +532,120 @@ This blueprint is the consolidated target architecture, not blanket approval of 
 - Chart Engine for presentation and analysis only.
 
 EcoSystem Core remains pending review. Other addons and product domains require individual assessment and explicit approval. Documentation work does not authorize source-code modifications, deployment, provider activation, customer messaging, financial transactions, or production changes.
+
+---
+
+# Architecture Amendment — 2026-12-12
+**Status:** Integrated amendment to this canonical architecture. This section supplements and, where explicitly stated, supersedes earlier planning assumptions. It does not create a parallel architecture.
+
+## A. Canonical project baseline and archive authority
+
+1. The sole authoritative project archive is the previously supplied and fully reviewed `final.zip`, served on the ZARID host at `/var/www/zarid-download/final.zip` and published at `https://zarid.ir/final.zip`.
+2. The server-side archive was verified against the previously reviewed copy:
+   - Size: 93,470,232 bytes.
+   - ZIP entries: 53,159.
+   - SHA-256: `2f8fd2ae59d2d87bf77f09026bdcb8db11d399523bf4df544d144a4e5a36dddf`.
+   - ZIP integrity: PASS.
+3. The earlier `ZARID-COMPLETE-PROJECT-AND-DATABASE-SNAPSHOT-1691-20261211.zip` was a different snapshot and is not the canonical source of project structure. Its failure to contain an entry named `final.zip` was not evidence that the canonical archive was missing.
+4. Do not repeat the full archive review unless the canonical archive hash changes or the user explicitly requests a new review. Future work must use the previously reviewed archive findings and the verified server-side hash above.
+5. The public URL-to-file mapping is supported by the Nginx configuration and matching server path. A separate live HTTP response test was not performed by the read-only package; do not claim that HTTP delivery status was independently verified.
+6. No architecture decision, implementation, generated artifact, or refactor may introduce a parallel project root, replace the archive's intended structure, or bypass the canonical roadmap. Before any future code change, map the change to the exact existing archive path/module and an approved roadmap item.
+
+## B. Architecture invariants — binding
+
+- Preserve Bicrypto Core as the existing application foundation where its behavior, source provenance, security, and financial controls pass verification. Do not perform a major-version upgrade merely because newer vendor documentation exists.
+- Implement ZARID-specific capabilities in a clearly isolated extension/domain layer. Keep a modular monolith as the initial deployment topology; enforce module-owned data and APIs, with later service extraction only when justified by measured scale or isolation needs.
+- ICP is the primary blockchain infrastructure for ZARID-native assets and workflows. External chains are adapters and require separate approval.
+- NFID and Internet Identity are identity providers. Authentication, account linking, authorization, transaction approval, signing, custody, and recovery are distinct responsibilities; login alone must never authorize a financial transaction.
+- The ZARID double-entry ledger is the authoritative internal financial record. Chain, exchange, bank, card, and custodian balances remain external evidence sources and must be reconciled; they are not substitutes for the ledger.
+- Redis, queues, UI balances, exchange screens, cached values, and token displays must never become authoritative financial books.
+- Do not infer liquidity, backing, redeemability, bank-deposit status, or settlement rights from the ZAR denomination or token symbol.
+- No production change, restart, customer communication, real transaction, provider activation, or customer-asset movement is authorized by this architecture document.
+
+## C. Canonical capability map and product domains
+
+The ZARID product architecture is organized around these integrated domains. A capability is considered operational only after source, configuration, runtime, legal authority, and end-to-end evidence have been verified.
+
+1. **ZARID identity and account:** retail, business, institutional, and operational accounts; profile and lifecycle; identity linking; access policies; recovery; devices and sessions.
+2. **Financial ledger and treasury:** immutable double-entry journals; balance projections; asset registry; reserve/backing evidence; safeguarding; exposure limits; reconciliation and exception management.
+3. **ZAR and FX services:** ZAR-denominated accounts and internal accounting; separately sourced indicative reference rates; executable quotes; conversion; fees; settlement; official CBI ETS ZAR cash/banknote (اسکناس) buy and sell RSS rates retained separately. If the official feed is unavailable, do not estimate or substitute remittance/free-market values.
+4. **Payments and merchant services:** deposits, withdrawals, internal transfers, beneficiaries, payment links, invoices, QR, API checkout, merchant onboarding/KYB, refunds, chargebacks, merchant settlement and agent/representative workflows.
+5. **ICP and token services:** ICP Canister connectivity; ICRC-1/2/3 interfaces as supported by each asset; transaction verification; account mapping; token registry; cycles, controllers, upgrades, monitoring and recovery.
+6. **Markets and liquidity:** internal ZARID markets, external Spot provider routing, and on-chain DEX execution are three separate venues with independent order, balance, risk and settlement states.
+7. **Investment and capital formation:** ZAR crowdfunding, decentralized investment funds, subscriptions, allocation, distributions, redemptions, investor suitability, issuer governance and disclosures.
+8. **GERAM RWA and digital certificates:** RWA/NFT lifecycle, legal rights, issuer and asset evidence, custody, valuation, servicing, profit-sharing and credit certificates. A token/NFT is not itself proof of legal ownership or a guaranteed return.
+9. **International transfers and trade finance:** corridor-specific counterparties, trade documents, shipment milestones, financing, FX, settlement, sanctions/export-control screening and partner reconciliation.
+10. **Cards and insured wallet propositions:** Visa or other card programs only through licensed issuer/processor and scheme-approved partners; ZAR wallet credit protection/insurance only with a defined insurer, covered claim, limits, exclusions, premium and claims process. Neither feature is considered live until contracted, licensed and tested.
+11. **Banking and financial partners:** ZAR FX/bank-account propositions, payment gateways, domestic banks, international banks, custodians and liquidity providers are partner integrations, not implied platform capabilities.
+12. **Customer operations and governance:** support, complaints, disputes, notifications, admin, reporting, compliance, risk, fraud, audit, operational dashboards and incident response.
+
+A ZAR-specific product must pass the **ZAR necessity test**: the product's accounting, settlement, risk, liquidity, customer claim or commercial workflow must materially depend on ZAR as its unit or asset. Generic digitization or a generic payment feature is not sufficient justification to label a capability ZAR-native.
+
+## D. ZAR asset and ICP implementation controls
+
+- Treat the ZAR token's technical metadata as configuration evidence that must be verified against the actual Canister and ledger, not as proof of deployment or backing.
+- Previously supplied ZAR technical references include ICRC-1/2/3 support, 3 decimal places, zero stated transfer fee, a stated supply figure of 133,000,000,000,000 units, and legacy Canister ID `fjcpj-hyaaa-aaaad-qmnca-cai`. Revalidate all values against authoritative live Canister responses and the reviewed source before relying on them.
+- The previously recorded `mainnet_deployment_authorized=false` is a hard stop: do not claim or initiate a mainnet deployment, migration, mint, burn, controller change, or production token operation without a new explicit authorization and technical/legal release gate.
+- ICP source repositories, including DFINITY and GERAM-ICP repositories, are evaluation sources. Before adopting any package or pattern, record exact repository, commit/tag, license, maintenance status, security posture, compatibility and tests. Do not copy dependencies solely because a repository is official or familiar.
+- NFID and Internet Identity integrations must include secure principal-to-customer linking, unlink/recovery policy, phishing-resistant step-up controls where available, and separate transaction signing authorization. A compromised identity must not automatically grant unrestricted control of customer assets.
+
+## E. Exchange, charting and addon decisions
+
+- Binance, KuCoin and XT remain conditional alternative Spot liquidity providers. The documented Bicrypto configuration allows only one active Spot provider among these options at a time. No concurrent activation or assumed automatic failover.
+- Before a provider switch: freeze new routed activity as required by the approved runbook; inventory open orders, fills, fees, deposits and withdrawals; reconcile every customer liability to provider assets; resolve or explicitly account for pending items; complete and sign a settlement plan; verify legal/geographic eligibility; then obtain separate activation approval.
+- XT remains independent of ICP infrastructure and the ZAR treasury. Its adapter must explicitly test pending-order handling, memo/tag requirements where relevant, rate limits, retries, no-op responses, withdrawal states and reconciliation.
+- Chart Engine is approved only for chart display and technical analysis using controlled ZARID market-data APIs/streams. It has no ledger, custody, settlement, wallet or order-execution authority.
+- EcoSystem Core remains pending and not approved. Do not connect it to live customer balances or settlement until matching, order lifecycle, pricing, fees, wallet isolation, ledger postings, partial fills, cancellation, failure recovery, surveillance and reconciliation have been independently reviewed and approved.
+- Every other addon, payment provider, wallet provider, custody provider or protocol requires individual review. Presence in the archive or vendor catalogue is not approval.
+
+## F. Source, repository and implementation discipline
+
+- The reviewed `final.zip` defines the baseline file structure. The GitHub architecture repository records decisions and plans; it does not silently redefine the deployed application's structure.
+- Preserve the existing Bicrypto implementation where safe. Do not replace large subsystems or reorganize folders without a file-level mapping, dependency analysis, migration plan, test plan and explicit approval.
+- Treat incomplete backend TypeScript source and compiled `dist` artifacts as a source-governance risk. Establish the authoritative source repository, reproducible build, dependency lock, release provenance and build artifact mapping before refactoring.
+- Maintain API contracts and module ownership. No direct cross-module table writes. Use versioned contracts, transactional outbox/inbox, idempotency and correlation IDs for cross-domain workflows.
+- All financial commands must use explicit state machines, authorization policies, idempotency keys, balanced journal postings, and reconciliation evidence.
+- Every proposed change must identify: archive path/module, current behavior, target behavior, dependencies, data impact, security impact, migration/rollback, tests, release gate and acceptance evidence.
+
+## G. User experience and operational standards
+
+- Customer-facing ZARID interfaces must distinguish available, pending, reserved, blocked, held and settled values, with explicit asset/legal-claim labels, fees, FX quote source/time, expiry and settlement status.
+- Never display success before the authoritative external or internal operation has reached the defined success/finality state.
+- SMS Admin V5 and its associated administrative interface must remain entirely English and left-to-right (LTR), including navigation, labels, statuses, help and messages.
+- JAM operational packages must be self-contained, auditable and conservative: read-only by default; no `exit` or shell-closing behavior; no unapproved restarts; no Redis/session/account/customer-data deletion; no real SMS/email or financial action without the relevant approval; syntax-check before execution; create reports with stable package IDs and explicit begin/end markers. Never invent a report URL or claim a package ran until its actual report is available.
+- User-facing operational controls must expose only actions that are implemented and verified. Copy operations must copy a local, complete bundle; report-send actions must submit the actual verified report link or explicitly request the report output when publication is unavailable.
+
+## H. Delivery roadmap — sequencing and parallel work
+
+The phase gates in Section 11 remain binding. Within those gates, work may proceed as parallel, integrated workstreams where there is no dependency or production risk:
+
+- **Workstream 1 — Baseline and source provenance:** final.zip path/hash, deployed version, source commit, dependency and build provenance.
+- **Workstream 2 — Core module and route inventory:** map existing Bicrypto features, APIs, permissions and UI to ZARID domains.
+- **Workstream 3 — Ledger and financial invariants:** account model, journal schema, state machine, posting rules, reversals and idempotency.
+- **Workstream 4 — Treasury and reconciliation:** customer liabilities, bank/exchange/canister assets, reserves, provider exposures and exception queues.
+- **Workstream 5 — ICP/ICRC:** Canister adapter, transaction verification, token registry, lifecycle and test environment.
+- **Workstream 6 — NFID/II and authorization:** identity linking, recovery, step-up authentication and transaction authorization.
+- **Workstream 7 — FX and ZAR account:** CBI reference feed, buy/sell separation, executable quote and settlement orchestration.
+- **Workstream 8 — Payments and merchant:** domestic partner feasibility, deposits/withdrawals, merchant flows, refunds and settlement.
+- **Workstream 9 — Exchange and market data:** provider adapter review, single-active-provider control, EcoSystem Core assessment and Chart Engine.
+- **Workstream 10 — Investment and GERAM RWA:** crowdfunding, funds, certificate lifecycle, legal claim, custody and investor protection.
+- **Workstream 11 — International, cards and trade:** corridor/partner/legal feasibility, Visa issuer/processor, banking and trade-finance workflows.
+- **Workstream 12 — Security, UX, QA and operations:** threat model, accessibility, English LTR admin requirements, monitoring, JAM runbooks, backup/DR and acceptance testing.
+
+These workstreams may be planned in a 12-week coordinated discovery/design cycle, but this does not mean all 12 product domains can be implemented or launched in 12 weeks. P0/P1 financial and security gates take precedence; dependent build and rollout remain staged.
+
+## I. Revised classification rule
+
+Every feature in the implementation backlog must carry one status:
+- **KEEP:** present in final.zip and suitable for reuse after verification.
+- **CORRECT:** present but behavior, security, financial semantics, UX or integration is defective or ambiguous.
+- **IMPROVE:** present and usable, but requires reliability, scale, observability, accessibility or control improvements.
+- **BUILD:** absent or unsuitable; implement as a ZARID-owned domain/adapter within the existing project structure.
+- **PENDING APPROVAL:** technically possible but not approved for integration, activation or production.
+- **NOT APPLICABLE / DEFERRED:** outside the approved release scope or blocked by legal/partner/dependency gates.
+
+No feature may be called "existing and operational" based only on documentation, dependency presence, a UI screen, an addon listing or a compiled route.
+
+## J. Supersession and governance
+
+This amendment is part of `architecture-final.md` and must be read with Sections 1–16. If an earlier generic statement conflicts with a specific binding control in this amendment, the more specific control in this amendment prevails. The previously approved decisions in `decision-log.md` remain in force. Any change to the canonical archive hash, architecture invariants, provider selection, financial controls, roadmap gates or production authorization requires a new dated decision-log entry and explicit approval where applicable.
