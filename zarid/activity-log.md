@@ -70,3 +70,14 @@ Never record credentials, private keys, access tokens, customer personal data, o
 - Immediate next action: execute the approved sanitized read-only production audit. No remediation or production change is included.
 - Documentation-only change. No application source, final.zip, production configuration, services, database, wallets, ledger, customer data or secrets were changed.
 - Backlog commit: `ad0bc940556189b337ca5c9c39ee336a630f1cb8`.
+
+
+## 2026-12-12 — Target system architecture specification added
+
+- Added `zarid/target-system-architecture.md` as a detailed subordinate specification of the approved `architecture-final.md`.
+- Defined logical system topology, modular-monolith layers, domain module ownership, logical financial entities, ledger invariants, deposit/withdrawal/transfer/FX/trading/investment workflows, integration contracts, API/event boundaries, security controls, deployment environments, migration phases, quality gates and pending approval boundaries.
+- Established TZA-001 through TZA-010 design work packages. Immediate design priority is TZA-001 domain/archive mapping together with TZA-002 ledger specification.
+- Preserved the canonical `final.zip` identity and all existing architecture constraints, including ICP-first design, double-entry ledger authority, one-active-Spot-provider rule, Chart Engine boundary, EcoSystem Core pending status, CBI banknote RSS rule, and no unapproved mainnet or production operations.
+- Documentation-only change. No application source, archive, deployment configuration, production service, database, wallet, ledger, customer data or secrets were changed.
+- Target architecture document commit: `88bd5313b9fcd6e9aad40cffa4e950b8a1e628f5`.
+- Read-back verification pending.
