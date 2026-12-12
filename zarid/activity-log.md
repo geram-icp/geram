@@ -160,3 +160,14 @@ Never record credentials, private keys, access tokens, customer personal data, o
 - No Production/server/database/customer/provider/Mainnet/app-store operation was performed.
 
 - GitHub evidence commit: [2b7e4fba92b848c2b91df5acd6159538c6849c2f](https://github.com/geram-icp/geram/commit/2b7e4fba92b848c2b91df5acd6159538c6849c2f); report-index correction commit: [fa4e5e7e7d41c8eef3c95211040835f57721ca9f](https://github.com/geram-icp/geram/commit/fa4e5e7e7d41c8eef3c95211040835f57721ca9f).
+
+
+## 2026-12-12 — Day 1 archive access recheck and Day 2 execution
+
+- Rechecked the owner-provided Dropbox link for `final-zarid-offline-working.zip`. Dropbox metadata confirmed the expected 93,469,205-byte file at `/ZARID/TEMP-TRANSFER-20261212/`; Dropbox content_hash was recorded distinctly from SHA-256.
+- The 93 MB binary could not be retrieved into the inspection environment; Dropbox text extraction has a 5 MiB limit. The owner-provided SHA-256 remains unverified, so Day 1 remains partial and the Web ZIP was not extracted or inspected.
+- Discovered the three available `geram-icp` repositories. No exact maintainable Backend source revision matching the archived runtime was established.
+- Executed Day 2 to the safe extent possible: documented deny-by-default WebSocket authorization requirements, mandatory gateway webhook signature/replay/idempotency controls, atomic ledger/credit expectations, financial mutation trace fields, regression test cases and provider/legal boundaries.
+- Added `DAY-2-EXECUTION-LOG-001.md` and `DAY-2-EXECUTION-REPORT-001.md`; updated the Day 1 execution log and engineering index.
+- Day 2 status is PARTIAL/BLOCKED. No backend patch, destructive build, Production/server/database/customer/provider transaction, Mainnet or app-store action was performed.
+- GitHub evidence commits: `ddceb4235205dcbe7ecf2c56dc180810bce0ebff`, `062f4d0b389d7c4ed06872d2686fa4ea3442e50a`, `925f48118b2455dfe7c2eca0c51c06f3ef807889`, `526a393e14877ff179eafd2c6f1c07449472dab3`.
