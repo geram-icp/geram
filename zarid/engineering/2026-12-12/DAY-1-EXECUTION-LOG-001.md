@@ -117,3 +117,17 @@ Use [DAY-1-DETAILED-EXECUTION-PLAYBOOK-v1.0.md](DAY-1-DETAILED-EXECUTION-PLAYBOO
 - Dropbox text extraction rejected the 93 MB ZIP because the supported extraction limit is 5 MiB. Binary retrieval into the inspection environment was unsuccessful.
 - Owner-provided SHA-256 `a6fd311d49fdf53cfb36f39c3e297cb58f0529ee2fc5002a1cd1dcbaadfad99d` remains UNVERIFIED. The archive was not extracted or inspected.
 - D1.1/D1.2 remain PARTIAL/BLOCKED for the Web archive. No mismatch is asserted; independent integrity verification is simply incomplete.
+
+
+## Web canonical archive verification and focused remediation — 2026-12-12
+
+- Canonical Web ZIP independently rechecked from exact local bytes: 93,469,205 bytes; SHA-256 `a6fd311d49fdf53cfb36f39c3e297cb58f0529ee2fc5002a1cd1dcbaadfad99d`; ZIP integrity PASS.
+- Safe inventory: 53,159 entries; 181,587,844 uncompressed bytes; no duplicate names, traversal/unsafe paths, symlinks or encrypted entries.
+- Isolated Web working copy received seven focused source changes covering locale catalog consistency, admin permission fallback/route matching, session-refresh authorization continuity, CRM export cookie auth, WebSocket URL/token-query handling and baseline response headers.
+- Focused validation passed: Node syntax, JSON parsing, locale catalog references, 162 permission routes, auth-flow static assertions, CRM localStorage token scan and WebSocket token-query assertions.
+- Full TypeScript/lint/test/Next production build NOT VERIFIED because dependencies/toolchain are unavailable. 30 unresolved local import references remain, including runtime-relevant missing source modules. No fabricated stubs were added.
+- Backend source/runtime provenance, server-side WebSocket authorization, gateway integrity and financial ledger correctness remain separate blockers. SPOT/ECO deposit UI guards remain fail-closed.
+- Report: [Web Day 1 verification and remediation](web/D1-WEB-REMEDIATION-REPORT-001.md).
+- Review patch ZIP SHA-256: `b3ac45277d7976d0163c539e3110018272dd35d3b88a4866dfbc6991d2f77229`.
+- Web archive original preserved unchanged. No Production/server/database/customer/provider/Mainnet/store action performed.
+- Web work package status: **PARTIAL**; no release-ready claim.
