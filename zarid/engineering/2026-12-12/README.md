@@ -76,3 +76,9 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 - The owner-provided Dropbox link was resolved to the canonical Web ZIP; metadata confirms the expected 93,469,205-byte size. Binary bytes could not be retrieved into the inspection environment; Dropbox's 5 MiB text-extraction limit applies. The owner-provided SHA-256 remains unverified.
 - Day 1 remains PARTIAL. Mobile archive work is completed at the documented static/remediation level; Web archive hash/inventory and cross-client/backend provenance maps remain open.
 - Day 2 remains PARTIAL/BLOCKED: exact maintainable Backend source revision and reproducible build provenance are not established. Security and financial remediation contracts are design deliverables only; no backend patch was applied.
+
+
+## Web client execution evidence — 2026-12-12
+
+- [Web Day 1 verification and remediation report](web/D1-WEB-REMEDIATION-REPORT-001.md) — canonical Web archive hash/integrity independently verified; safe inventory completed; seven isolated source changes and focused static checks recorded.
+- Web remains **PARTIAL / NOT RELEASE READY**: full framework build/tests, missing source modules, backend provenance, server-side WebSocket authorization and financial integrity gates remain open.
