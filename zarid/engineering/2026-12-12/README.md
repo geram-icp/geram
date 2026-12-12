@@ -1,0 +1,42 @@
+# ZARID Engineering — 2026-12-12
+
+This directory contains dated, evidence-backed engineering records for the canonical ZARID web and mobile archives.
+
+## Canonical inputs
+- `final.zip` SHA-256: `2f8fd2ae59d2d87bf77f09026bdcb8db11d399523bf4df544d144a4e5a36dddf`
+- `zarid-mobile.zip` SHA-256: `0db876c81a3cf52539aa1a460cf1cb91264cf7899e5cddaeec7728e69e33b971`
+
+The originals are preserved unchanged. No intermediate working archive is approved for release or upload.
+
+## Evidence records
+1. [Fiat gateway static inventory 001](fiat-gateway-static-inventory-001.md) — 15 fiat gateway directories and initial route inventory.
+2. [Private WebSocket authorization review 002](private-websocket-authorization-review-002.md) — caller-supplied user identity on private sockets; P0.
+3. [Mobile release and toolchain review 003](mobile-release-and-toolchain-review-003.md) — Android debug signing in Release, iOS identity/deployment inconsistencies, missing build tools.
+4. [Fiat webhook auth and credit integrity review 004](fiat-webhook-auth-and-credit-integrity-review-004.md) — conditional/missing signature acceptance and wallet/ledger integrity findings; P0.
+5. [Vendor release context and version decision 005](vendor-release-context-and-version-decision-005.md) — exact Core version unknown; do not silently mix a major v7 Rust migration into the Node runtime.
+6. [Secret exposure scan 006](secret-exposure-scan-006.md) — first-pass scan, no high-confidence credential patterns; manual triage remains open.
+
+## Current release gate status
+- G0 Stage 0 evidence: IN PROGRESS.
+- G1 backend source provenance: BLOCKED — exact matching maintainable backend source/build identity not recovered.
+- G2 integrated architecture: OPEN.
+- G3 implementation: OPEN — no complete implementation approved.
+- G4 dependency/supply-chain readiness: OPEN.
+- G5 automated/integration verification: OPEN.
+- G6 release build/signing verification: OPEN.
+- G7 independent review and owner approval: OPEN.
+- G8 deployment authorization: NOT STARTED; requires separate explicit owner approval.
+
+## Confirmed release blockers
+- Private WebSocket routes do not enforce server-side authentication consistently; original clients send userId as query identity.
+- Several fiat webhook handlers allow signature verification to be skipped when signature/config is absent; 2Checkout directly mutates wallet balance and Adyen separates transaction completion from wallet credit.
+- Android Release currently signs with the debug signing configuration.
+- Backend compiled runtime provenance is not reproducible from the archived source tree; backend `bundle` deletes dist before compiling and must not be run until exact source recovery.
+- Full Node/Flutter/iOS dependency installs and tests have not been completed in a controlled build environment.
+
+## Working rules
+- Preserve the canonical ZIPs.
+- Do not upload intermediate artifacts.
+- Do not run destructive backend clean/build commands until source provenance is established.
+- No production server changes, service restarts, migrations, provider transactions, Mainnet actions or app-store submissions without separate approval.
+- Each follow-up report must identify source paths, line ranges, evidence, tests, result, artifact hash and unresolved work.
