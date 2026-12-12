@@ -126,3 +126,8 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 ## Day 3 continuation — financial-core execution control
 
 - [Day 3 Execution Log 001](DAY-3-EXECUTION-LOG-001.md) — records financial-core work packages, API parity fields, ledger invariants and carry-forward blockers. Day 3 is preparation partial; implementation remains blocked by canonical archive byte verification and Backend source provenance.
+
+
+## Dropbox Web archive access recheck 003
+
+- [DROPBOX-WEB-ARCHIVE-ACCESS-RECHECK-003](DROPBOX-WEB-ARCHIVE-ACCESS-RECHECK-003.md) — confirms current shared-link/file identity, revision and permissions; raw-byte transfer to the inspection workspace remains blocked, so exact SHA-256 and ZIP inventory are not re-verified for this Dropbox revision.
