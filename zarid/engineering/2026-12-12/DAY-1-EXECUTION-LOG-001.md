@@ -131,3 +131,8 @@ Use [DAY-1-DETAILED-EXECUTION-PLAYBOOK-v1.0.md](DAY-1-DETAILED-EXECUTION-PLAYBOO
 - Review patch ZIP SHA-256: `b3ac45277d7976d0163c539e3110018272dd35d3b88a4866dfbc6991d2f77229`.
 - Web archive original preserved unchanged. No Production/server/database/customer/provider/Mainnet/store action performed.
 - Web work package status: **PARTIAL**; no release-ready claim.
+
+
+## Web patch bundle checksum correction
+
+The companion local review bundle was regenerated to synchronize its embedded report with the GitHub publication status. Current bundle SHA-256: `00d7435bc29461460e955e7ba1fc1d487c2b8cb7e866146b798556dfa9ff2791`. The earlier bundle checksum recorded above refers to the previous bundle revision and is superseded. GitHub report updated accordingly.
