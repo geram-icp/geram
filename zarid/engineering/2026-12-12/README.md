@@ -131,3 +131,11 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 ## Dropbox Web archive access recheck 003
 
 - [DROPBOX-WEB-ARCHIVE-ACCESS-RECHECK-003](DROPBOX-WEB-ARCHIVE-ACCESS-RECHECK-003.md) — confirms current shared-link/file identity, revision and permissions; raw-byte transfer to the inspection workspace remains blocked, so exact SHA-256 and ZIP inventory are not re-verified for this Dropbox revision.
+
+## Backend current working archive review — 2026-12-12
+
+- [Backend Day 2 security and financial-path review 001](backend/D2-BACKEND-SECURITY-FINANCIAL-REVIEW-001.md) — independently revalidated the local Web working archive and traced backend source/Dist, private WebSocket identity, Spot deposit, Spot withdrawal, Spot order, money representation and idempotency.
+- Current local Web archive: 93,469,205 bytes; SHA-256 `a6fd311d49fdf53cfb36f39c3e297cb58f0529ee2fc5002a1cd1dcbaadfad99d`; ZIP integrity PASS. Current Dropbox object byte identity remains unverified.
+- Backend provenance remains BLOCKED: 215 TypeScript files outside `dist/`, only 2 under `backend/src/`, versus 1,617 compiled API route JS files. No build was run.
+- Static P0 findings remain OPEN: private WebSocket user identity spoofing; SPOT deposit completed-before-credit failure; withdrawal approval state mismatch; provider order before local reserve; DOUBLE money fields; non-durable idempotency.
+- No Backend patch, Production action, database mutation, provider transaction, Mainnet operation or release approval is claimed.
