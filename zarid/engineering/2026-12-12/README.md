@@ -67,3 +67,12 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 - [Day 1 Detailed Execution Playbook v1.0](DAY-1-DETAILED-EXECUTION-PLAYBOOK-v1.0.md) — 17 work packages (D1.1–D1.17), acceptance criteria, archive integrity and safe extraction, historical remediation carry-forward checks, Backend/API/security/financial audits, Web/Mobile readiness, toolchain, secrets, architecture conformance, timeboxes and seven-day alignment.
 - The owner will attach the two canonical working ZIPs after this plan is recorded. D1.1 remains BLOCKED until exact bytes are available; owner-provided hashes are not independently verified.
 - Historical findings from final.zip and zarid-mobile.zip are to be revalidated against the canonical working ZIPs, not presumed to persist and not blindly reapplied.
+
+
+## Day 1 / Day 2 continuation — 2026-12-12
+
+- [Day 2 Execution Log 001](DAY-2-EXECUTION-LOG-001.md) — work-package statuses and blockers.
+- [Day 2 Execution Report 001](DAY-2-EXECUTION-REPORT-001.md) — WebSocket, webhook, financial remediation contracts and regression-test acceptance.
+- The owner-provided Dropbox link was resolved to the canonical Web ZIP; metadata confirms the expected 93,469,205-byte size. Binary bytes could not be retrieved into the inspection environment; Dropbox's 5 MiB text-extraction limit applies. The owner-provided SHA-256 remains unverified.
+- Day 1 remains PARTIAL. Mobile archive work is completed at the documented static/remediation level; Web archive hash/inventory and cross-client/backend provenance maps remain open.
+- Day 2 remains PARTIAL/BLOCKED: exact maintainable Backend source revision and reproducible build provenance are not established. Security and financial remediation contracts are design deliverables only; no backend patch was applied.
