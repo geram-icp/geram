@@ -90,3 +90,7 @@ Record Node, package manager, Flutter/Dart, Gradle/JDK, Xcode/macOS availability
 
 ## Change log
 - 2026-12-12: Created Day 1 execution log; recorded existing Library metadata and raw-byte access blocker; began D1.1.
+
+
+## Detailed execution reference
+Use [DAY-1-DETAILED-EXECUTION-PLAYBOOK-v1.0.md](DAY-1-DETAILED-EXECUTION-PLAYBOOK-v1.0.md) as the complete task-level procedure and acceptance standard for D1.1–D1.17. This log remains the live status record; update it after each work package with evidence and exact outcomes.
