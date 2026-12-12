@@ -74,3 +74,9 @@ No Production/server/database/customer/provider transaction/Mainnet/store action
 - Additional P0 paths confirmed in the current archive: PayFast's authenticated return/verify endpoint trusts caller-supplied payment_status when signature is absent or optional and performs no server-side ITN validation; Authorize.Net's authenticated verify endpoint marks a pending transaction COMPLETED and calls wallet credit processing without a provider status query. See the addendum in [Gateway Webhook Review 001](backend/D2-GATEWAY-WEBHOOK-REVIEW-001.md).
 - The customer-facing verification paths for 2Checkout, PayFast and Authorize.Net must all be treated as P0 self-credit paths. Authentication is not payment proof.
 - D2.4 remains CONFIRMED STATIC P0 / REMEDIATION BLOCKED. Provider sandbox tests remain NOT RUN.
+
+## General financial ledger architecture finding — 2026-12-12
+
+- Additional P0 gap: the archived WalletService credit/debit path updates a wallet balance, writes one transaction row and audit log; no balanced debit/credit journal is evidenced. The only `ecosystemPrivateLedger` model tracks a single on/off-chain `offchainDifference`, not a general customer financial ledger. `reconcileLedger` only logs discrepancies and returns `adjusted: false`.
+- Detailed evidence and acceptance criteria: [Backend Day 2 review 001 — BE-LEDGER-001](backend/D2-BACKEND-SECURITY-FINANCIAL-REVIEW-001.md).
+- Chapter 5 general double-entry ledger acceptance remains BLOCKED. No external ledger integration is evidenced by this archive; no claim is made about systems outside the inspected archive.
