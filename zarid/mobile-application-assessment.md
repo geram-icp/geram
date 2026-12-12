@@ -119,3 +119,51 @@ The mobile API constants use a generic `/api` prefix and BiCrypto-style finance/
 This assessment is documentation and static analysis only. No application source, archive, database, customer record, wallet, ledger, canister, production configuration, running service, external API or financial operation was changed. No deployment, release, signing, mainnet, mint/burn, controller change or provider switch is authorized.
 
 The mobile archive is a separate artifact from the canonical `final.zip`; its SHA-256 must remain attached to every assessment and future comparison. Any replacement mobile archive must be treated as a new version and re-hashed before comparison.
+
+
+## 9. Canonical working archive revalidation and remediation — 2026-12-12
+
+**Current artifact:** `zarid-mobile-offline-working.zip`  
+**Size:** 11,254,798 bytes  
+**Independently verified SHA-256:** `7c1cce17ebec467a8d5db136d3b174f43c37c4bd0c9646282e082bb2819db726`  
+**ZIP integrity:** PASS. The prior assessment above describes the historical `zarid-mobile.zip`; it must not be conflated with this canonical working archive.
+
+### 9.1 Revalidation of historical findings
+
+| Historical finding | Canonical working archive result |
+|---|---|
+| Demo API/WebSocket origin | NOT REPRODUCED as demo host; new archive used loopback defaults. Working copy now uses non-production placeholders. Production origin remains unapproved/unknown. |
+| Android INTERNET only in debug manifest | NOT REPRODUCED; permission is present in main manifest. Merged release manifest still requires build verification. |
+| Android Release signed with debug key | NOT REPRODUCED; release signing is not configured. No signed release artifact exists. |
+| Placeholder refresh token persisted | NOT REPRODUCED; session renewal uses `GET /api/auth/session`; secure storage deletes the refresh-token key. Backend contract remains unverified. |
+| Sensitive authentication/user data in logs | PARTIALLY CONFIRMED; current archive still logged payment client-secret fragments, 2FA codes/responses, profile/payment payloads, P2P payloads, notification payloads and financial/identity data. High-risk reviewed paths were redacted in the working copy. |
+
+### 9.2 Additional canonical-archive findings corrected in the working copy
+
+- Replaced loopback API/WebSocket defaults with explicit non-production placeholders; release endpoint guard must still reject placeholders. Stripe publishable key is empty by default and can be injected through `ZARID_STRIPE_PUBLISHABLE_KEY`.
+- Removed machine-specific `android/local.properties`; added root Flutter/mobile `.gitignore`.
+- Restored executable bits on `android/gradlew` and `setup/installers/install.sh`.
+- Replaced placeholder app icon source with the existing brand asset; generated padded adaptive foreground; corrected launcher icon configuration keys.
+- Aligned app config, About page, README and installer defaults to `5.2.0` (pubspec `5.2.0+1`). Removed references to a missing `install.command`.
+- Aligned iOS Xcode deployment targets to 13.0 and added camera/photo-library purpose strings.
+- Hardened native support WebSocket connection to require access token, session ID and CSRF token.
+- Hardened 401 handling: only GET/HEAD/OPTIONS are automatically replayed; unsafe methods are not silently resubmitted. Safe retries reload refreshed session/CSRF headers.
+- Preserved server-issued order ID requirement; SPOT and ECO deposit flows remain fail-closed pending backend integrity/auth fixes.
+
+### 9.3 Current inventory and test capability
+
+- ZIP entries: 3,642; extracted regular files: 2,539; application Dart files under `lib/`: 1,196; total archive Dart files: 1,379; root Dart test files: 3 (304 lines).
+- Safe inventory: no absolute/traversal paths, symlinks, duplicate paths, nested archives or case-fold collisions.
+- Targeted secret-pattern scan: zero hits for the scanned private-key, Stripe-secret, GitHub-token, AWS-key, Slack-token and generic private-secret patterns. This is not a full-history secret scan.
+- Static validations passed for YAML, JSON, XML, plist, PNG, Podfile Ruby syntax, shell syntax and Gradle wrapper JAR integrity.
+- Flutter/Dart/JDK/system Gradle/Xcode/CocoaPods were unavailable. Analyzer, Flutter tests, APK/AAB and IPA/archive builds were NOT RUN.
+
+### 9.4 Remediated working artifact and remaining gates
+
+- Remediated working ZIP: 11,101,453 bytes; SHA-256 `821f93e393d90365c0bbbcdb1d4bfcc65ffc8dab27a24d7353b43c10d51aae8c`; ZIP integrity PASS.
+- Original canonical ZIP remains unchanged. The remediated ZIP is a working candidate, not a release artifact.
+- Historical `zarid-mobile.zip` bytes were unavailable, so file-by-file legacy delta is incomplete. Canonical Web ZIP raw bytes also remain inaccessible, so unified D1.1/D1.2 and Day 1 closeout remain partial.
+- Production API/WSS origin, approved app/package IDs, iOS Team ID, release signing/provisioning, backend contract verification and Flutter/platform build evidence remain open.
+- Detailed D1-R01 through D1-R15 reports: [Mobile Day 1 Report Suite](engineering/2026-12-12/mobile/README.md).
+
+**Decision: NOT RELEASE READY.** No server, Production, database, customer, provider transaction, Mainnet or app-store action was performed.

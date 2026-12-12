@@ -4,7 +4,7 @@
 **Status:** IN PROGRESS
 
 ## Work package D1.1 — Obtain canonical archives
-**Status:** BLOCKED — awaiting actual archive bytes in this conversation or an authorized raw-byte path.
+**Status:** PARTIAL — exact Mobile archive bytes received and independently verified; canonical Web ZIP raw bytes remain inaccessible. Overall D1.1 remains BLOCKED until both canonical archives are accessible.
 
 Canonical inputs recorded:
 | Target | Filename | Expected bytes | Owner-provided SHA-256 |
@@ -12,12 +12,10 @@ Canonical inputs recorded:
 | Web | `final-zarid-offline-working.zip` | 93,469,205 | `a6fd311d49fdf53cfb36f39c3e297cb58f0529ee2fc5002a1cd1dcbaadfad99d` |
 | Mobile | `zarid-mobile-offline-working.zip` | 11,254,798 | `7c1cce17ebec467a8d5db136d3b174f43c37c4bd0c9646282e082bb2819db726` |
 
-Prior Library listing confirmed filenames and byte sizes. The Files service denied raw-byte materialization with: `This Project file does not have an authorized raw-byte materialization path.` Therefore no independent hash computation or archive inspection has occurred. Owner-provided hashes are identifiers only until recomputed.
-
-**Required owner action:** attach both exact ZIPs to the current conversation. Do not rename, recompress, or upload an intermediate archive.
+Mobile exact bytes were attached to the current conversation. The Mobile SHA-256 and byte size were independently recomputed and match exactly. The preserved original copy is unchanged. The Web Library archive still has no authorized raw-byte materialization path; its hash remains owner-provided only. No user action is requested in this status update.
 
 ## Work package D1.2 — Independent integrity verification
-**Status:** NOT STARTED — depends on D1.1.
+**Status:** PARTIAL — Mobile exact bytes independently verified; Web remains BLOCKED.
 Acceptance:
 - calculate SHA-256 from the exact attached bytes;
 - compare byte size and digest to the table above;
@@ -25,7 +23,7 @@ Acceptance:
 - stop on any mismatch pending owner clarification.
 
 ## Work package D1.3 — Preserve and isolate
-**Status:** NOT STARTED — depends on D1.2.
+**Status:** PARTIAL — Mobile original preserved and isolated; Web pending.
 Acceptance:
 - preserve original attachments unchanged;
 - create working copies only after hash match;
@@ -33,7 +31,7 @@ Acceptance:
 - never extract untrusted paths without traversal/symlink checks.
 
 ## Work package D1.4 — Archive inventory
-**Status:** NOT STARTED — depends on D1.2/D1.3.
+**Status:** PARTIAL — Mobile safe inventory and per-entry manifest complete; historical Mobile ZIP bytes unavailable for legacy delta; Web pending.
 Acceptance:
 - list all entries and file types;
 - identify nested archives, symlinks, executable files, generated assets and large files;
@@ -94,3 +92,16 @@ Record Node, package manager, Flutter/Dart, Gradle/JDK, Xcode/macOS availability
 
 ## Detailed execution reference
 Use [DAY-1-DETAILED-EXECUTION-PLAYBOOK-v1.0.md](DAY-1-DETAILED-EXECUTION-PLAYBOOK-v1.0.md) as the complete task-level procedure and acceptance standard for D1.1–D1.17. This log remains the live status record; update it after each work package with evidence and exact outcomes.
+
+
+## Mobile canonical archive execution update — 2026-12-12
+
+- Canonical Mobile input: 11,254,798 bytes; SHA-256 `7c1cce17ebec467a8d5db136d3b174f43c37c4bd0c9646282e082bb2819db726`; exact match; ZIP integrity PASS.
+- Inventory: 3,642 ZIP entries, 2,539 regular files, 1,196 Dart files under `lib/`, 1,379 Dart files total, 3 root test files.
+- Safe extraction checks: no traversal/absolute paths, symlinks, duplicate paths, nested archives or case-fold collisions.
+- Remediated working archive: 11,101,453 bytes; SHA-256 `821f93e393d90365c0bbbcdb1d4bfcc65ffc8dab27a24d7353b43c10d51aae8c`; ZIP integrity PASS. Original canonical archive remains unchanged.
+- Mobile source-level remediation and verification are recorded in [D1-R01–D1-R15](../mobile/README.md).
+- Historical `zarid-mobile.zip` bytes were not available, so legacy file delta is still incomplete.
+- Flutter/Dart/JDK/system Gradle/Xcode/CocoaPods unavailable: analyzer, tests, APK/AAB and IPA builds NOT RUN.
+- D1.13 Mobile readiness: PARTIAL; D1.14 toolchain/test baseline: BLOCKED BY TOOLCHAIN; D1.15 secret/dependency review: PARTIAL; D1.17 Day 1 closeout: BLOCKED pending Web archive, Backend provenance and cross-client maps.
+- No server/Production/database/customer/provider/Mainnet/store action was performed.

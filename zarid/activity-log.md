@@ -145,3 +145,16 @@ Never record credentials, private keys, access tokens, customer personal data, o
 - Inspection was offline and read-only. No application source, configuration, database, wallet, ledger, customer data, Canister, mainnet, Production service or external transaction was changed.
 - Stage-zero trace document commit: fcacc999b1b8263fe6207bbc3e0b20f17e7899b1.
 - Backlog update commit: d4cc512dc120f7c1ed577037bb619294415027e7.
+
+
+## 2026-12-12 — Canonical Mobile working archive independently verified and remediated
+
+- Received the exact owner-designated `zarid-mobile-offline-working.zip` attachment and independently recomputed SHA-256 `7c1cce17ebec467a8d5db136d3b174f43c37c4bd0c9646282e082bb2819db726`; byte size 11,254,798; ZIP integrity PASS.
+- Preserved the original archive unchanged and extracted only to an isolated working directory after path-safety checks.
+- Completed Mobile archive inventory: 3,642 entries, 2,539 regular files, 1,196 application Dart files under `lib/`, 1,379 Dart files total, 3 root test files; no traversal paths, symlinks, duplicate paths, nested archives or case collisions.
+- Added D1-R01 through D1-R15 Mobile evidence reports under `zarid/engineering/2026-12-12/mobile/`.
+- Applied source-level remediations in a separate working copy: loopback config defaults replaced with placeholders; Stripe publishable key build injection; local SDK properties removed and ignored; root `.gitignore`; shell executable modes restored; app icon source/config fixed; app version/docs aligned; iOS target/permission metadata corrected; targeted sensitive logs redacted; native support WebSocket requires complete session credentials; unsafe 401 requests are not automatically replayed; SPOT/ECO fail-closed paths and server-issued order IDs retained.
+- Remediated working archive: 11,101,453 bytes; SHA-256 `821f93e393d90365c0bbbcdb1d4bfcc65ffc8dab27a24d7353b43c10d51aae8c`; ZIP integrity PASS. Original canonical archive remains unchanged.
+- Static validations passed for YAML/JSON/XML/plist/PNG, Podfile Ruby syntax, shell syntax, Gradle wrapper JAR and targeted security assertions.
+- Flutter/Dart/JDK/system Gradle/Xcode/CocoaPods were unavailable; analyzer, tests, APK/AAB and IPA builds were NOT RUN. The old `zarid-mobile.zip` bytes were unavailable for legacy delta. The canonical Web ZIP raw bytes remain inaccessible; unified Day 1 closeout remains partial.
+- No Production/server/database/customer/provider/Mainnet/app-store operation was performed.
