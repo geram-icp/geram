@@ -1,22 +1,30 @@
 # ZARID Engineering — 2026-12-12
 
-This directory contains dated, evidence-backed engineering records for the canonical ZARID web and mobile archives.
+This directory contains dated, evidence-backed engineering records for the owner-designated ZARID web and mobile working baselines.
 
-## Canonical inputs
-- `final.zip` SHA-256: `2f8fd2ae59d2d87bf77f09026bdcb8db11d399523bf4df544d144a4e5a36dddf`
-- `zarid-mobile.zip` SHA-256: `0db876c81a3cf52539aa1a460cf1cb91264cf7899e5cddaeec7728e69e33b971`
+## Canonical working baselines (owner-designated)
 
-The originals are preserved unchanged. No intermediate working archive is approved for release or upload.
+These supersede the earlier original ZIPs as active engineering inputs. They are **not release candidates**.
+
+- Web `final-zarid-offline-working.zip`: 93,469,205 bytes; 53,159 ZIP entries; 10 modified files; owner-provided SHA-256 `a6fd311d49fdf53cfb36f39c3e297cb58f0529ee2fc5002a1cd1dcbaadfad99d`.
+- Mobile `zarid-mobile-offline-working.zip`: 11,254,798 bytes; 3,642 ZIP entries; 41 modified files and 3 new files; owner-provided SHA-256 `7c1cce17ebec467a8d5db136d3b174f43c37c4bd0c9646282e082bb2819db726`.
+
+Both files were located in Library under `/HamiFund/`; listed sizes match. Raw-byte materialization was denied by the Files service in this session, so these hashes are recorded as owner-provided and were not independently recomputed here. See [canonical baseline transition 007](canonical-working-baseline-transition-007.md).
+
+Do not use the former `final.zip` and `zarid-mobile.zip` as active development inputs. Preserve the two working baselines. Do not upload them or call them release-ready.
 
 ## Evidence records
+
 1. [Fiat gateway static inventory 001](fiat-gateway-static-inventory-001.md) — 15 fiat gateway directories and initial route inventory.
 2. [Private WebSocket authorization review 002](private-websocket-authorization-review-002.md) — caller-supplied user identity on private sockets; P0.
 3. [Mobile release and toolchain review 003](mobile-release-and-toolchain-review-003.md) — Android debug signing in Release, iOS identity/deployment inconsistencies, missing build tools.
 4. [Fiat webhook auth and credit integrity review 004](fiat-webhook-auth-and-credit-integrity-review-004.md) — conditional/missing signature acceptance and wallet/ledger integrity findings; P0.
 5. [Vendor release context and version decision 005](vendor-release-context-and-version-decision-005.md) — exact Core version unknown; do not silently mix a major v7 Rust migration into the Node runtime.
 6. [Secret exposure scan 006](secret-exposure-scan-006.md) — first-pass scan, no high-confidence credential patterns; manual triage remains open.
+7. [Canonical working baseline transition 007](canonical-working-baseline-transition-007.md) — owner-designated web/mobile baselines, Library metadata check, and raw-byte verification limitation.
 
 ## Current release gate status
+
 - G0 Stage 0 evidence: IN PROGRESS.
 - G1 backend source provenance: BLOCKED — exact matching maintainable backend source/build identity not recovered.
 - G2 integrated architecture: OPEN.
@@ -28,14 +36,17 @@ The originals are preserved unchanged. No intermediate working archive is approv
 - G8 deployment authorization: NOT STARTED; requires separate explicit owner approval.
 
 ## Confirmed release blockers
+
 - Private WebSocket routes do not enforce server-side authentication consistently; original clients send userId as query identity.
 - Several fiat webhook handlers allow signature verification to be skipped when signature/config is absent; 2Checkout directly mutates wallet balance and Adyen separates transaction completion from wallet credit.
 - Android Release currently signs with the debug signing configuration.
 - Backend compiled runtime provenance is not reproducible from the archived source tree; backend `bundle` deletes dist before compiling and must not be run until exact source recovery.
 - Full Node/Flutter/iOS dependency installs and tests have not been completed in a controlled build environment.
+- Raw-byte access to the owner-designated Library working ZIPs must be resolved before archive-level continuation and independent hash recomputation.
 
 ## Working rules
-- Preserve the canonical ZIPs.
+
+- Preserve the owner-designated working ZIPs.
 - Do not upload intermediate artifacts.
 - Do not run destructive backend clean/build commands until source provenance is established.
 - No production server changes, service restarts, migrations, provider transactions, Mainnet actions or app-store submissions without separate approval.
