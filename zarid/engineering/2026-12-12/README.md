@@ -121,3 +121,8 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 ## Backend source repository boundary review
 
 - [Backend Source Repository Boundary Review 001](BACKEND-SOURCE-REPOSITORY-BOUNDARY-REVIEW-001.md) — read-only inspection of the known GERAM-ICP ZAR, HamiFund and engineering repositories. Neither ZAR nor HamiFund is the missing maintainable Node/TypeScript source revision for the archived ZARID runtime; G1 remains BLOCKED.
+
+
+## Day 3 continuation — financial-core execution control
+
+- [Day 3 Execution Log 001](DAY-3-EXECUTION-LOG-001.md) — records financial-core work packages, API parity fields, ledger invariants and carry-forward blockers. Day 3 is preparation partial; implementation remains blocked by canonical archive byte verification and Backend source provenance.
