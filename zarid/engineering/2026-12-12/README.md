@@ -110,3 +110,10 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 
 - [Day 3 API Contract and Cross-Client Test Plan 001](DAY-3-API-CONTRACT-AND-CROSS-CLIENT-TEST-PLAN-001.md) — defines a common API inventory schema, operation request/response semantics, Web/Android/iOS parity acceptance, and contract/auth/idempotency/financial/recovery test groups.
 - This is a contract and test plan only. Exact current archive bytes, backend source provenance, implementation and test execution remain blocked/open. No release gate is promoted by this document.
+
+
+## Provenance and P0 test controls — 2026-12-12
+
+- [Backend Source Provenance and Build Gate ADR-001](BACKEND-SOURCE-PROVENANCE-AND-BUILD-GATE-ADR-001.md) — formalizes the closed build gate, source recovery paths, required evidence and prohibited destructive build actions.
+- [P0 Regression Test Traceability Matrix 001](P0-REGRESSION-TEST-TRACEABILITY-MATRIX-001.md) — maps authentication, WebSocket, webhook, ledger, SPOT, withdrawal, parity and reconciliation controls to deterministic acceptance tests.
+- Both documents are **design/control records only**. No new Backend implementation or regression test execution is claimed. Build and release gates remain CLOSED / NOT READY until source provenance and exact canonical archive bytes are established.
