@@ -139,3 +139,8 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 - Backend provenance remains BLOCKED: 215 TypeScript files outside `dist/`, only 2 under `backend/src/`, versus 1,617 compiled API route JS files. No build was run.
 - Static P0 findings remain OPEN: private WebSocket user identity spoofing; SPOT deposit completed-before-credit failure; withdrawal approval state mismatch; provider order before local reserve; DOUBLE money fields; non-durable idempotency.
 - No Backend patch, Production action, database mutation, provider transaction, Mainnet operation or release approval is claimed.
+
+## Fiat gateway callback review — 2026-12-12
+
+- [Gateway Webhook Review 001](backend/D2-GATEWAY-WEBHOOK-REVIEW-001.md) — static inventory of 15 gateway directories, 12 webhook handlers and 15 verify handlers. Confirms P0 fail-open signature paths, 2Checkout client-status self-credit path, PayFast fail-open ITN validation, direct wallet balance mutations and amount/currency validation gaps. Paystack raw-body handling and Adyen status/credit atomicity are additional P1 findings.
+- No provider sandbox/live API call or payment operation was performed. Gateway routes remain NOT RELEASE READY pending source recovery, permanent fixes and provider-specific tests.
