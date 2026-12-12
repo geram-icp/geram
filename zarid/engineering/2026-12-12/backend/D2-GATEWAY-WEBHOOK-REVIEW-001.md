@@ -134,3 +134,29 @@ These observations are limited to the inspected handlers and do not certify prov
 No source code, database, Production endpoint, provider account, customer balance, payment, refund, exchange order or Mainnet resource was changed or called. This is static review only.
 
 **Decision: fiat gateway processing is NOT RELEASE READY. All P0 gateway findings remain OPEN.** Do not enable the affected payment routes until permanent backend fixes and provider-specific non-production regression evidence are complete.
+
+## Addendum 1 — authenticated return/verify endpoints also permit unverified self-credit
+
+Further inspection of the 15 `verify.post.js` routes identified two additional P0 paths. Authentication alone does not establish that an external payment occurred.
+
+### GW-PF-002 — PayFast authenticated return endpoint trusts caller-supplied payment status
+
+**Priority:** P0  
+**Path:** `dist/src/api/finance/deposit/fiat/payfast/verify.post.js`, lines 82–130 and 136–175.
+
+The route authenticates the user and finds that user's PENDING transaction by `m_payment_id`. It checks the signature only if both a signature is supplied and the optional passphrase is configured. It then maps caller-supplied `body.payment_status` and credits the wallet when the mapped state is COMPLETED. No PayFast server-side ITN validation/API query is present in this verify handler. A user can therefore submit a success status for their own pending deposit without proof of provider settlement. The amount is also derived from caller-supplied gross/net fields when present.
+
+**Acceptance:** Treat the browser return as a navigation signal only. Obtain final status through the authenticated PayFast server-side validation endpoint or a provider-authoritative API; reject invalid/unavailable verification; compare exact expected amount/currency/merchant/reference; post once through the durable operation/Ledger path.
+
+### GW-AN-002 — Authorize.Net authenticated verify endpoint marks a pending deposit completed without provider verification
+
+**Priority:** P0  
+**Path:** `dist/src/api/finance/deposit/fiat/authorizenet/verify.post.js`, lines 79–145.
+
+The route authenticates the user, selects that user's transaction by caller-supplied reference ID, and checks that it is PENDING. It loads local gateway configuration, then marks the local transaction COMPLETED and calls `processFiatDeposit` using the local amount. The inspected handler contains no Authorize.Net API request, transaction-status lookup or mandatory provider-signed evidence before the status change and wallet credit.
+
+**Impact:** An authenticated user who can identify their own pending reference can request a local completion and wallet credit without this handler establishing that Authorize.Net captured the payment.
+
+**Acceptance:** Query Authorize.Net using server-held credentials and verify the provider transaction ID, merchant/account, captured state, exact amount and currency against the local operation before any posting. Never accept a browser/user request as payment proof. Make the verified event and ledger credit atomic/idempotent.
+
+**Updated conclusion:** The authenticated customer-facing verification routes for 2Checkout, PayFast and Authorize.Net must all be treated as P0 self-credit paths until provider-authoritative server-side verification is implemented. The fact that the caller is authenticated does not make caller-supplied payment status trustworthy.
