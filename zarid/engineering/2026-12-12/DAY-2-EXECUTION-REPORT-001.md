@@ -7,7 +7,7 @@
 
 ## Executive status
 
-**Day 2: PARTIAL / BLOCKED BY CANONICAL SOURCE ACCESS AND PROVENANCE.**
+**Day 2: PARTIAL / BLOCKED BY MAINTAINABLE BACKEND SOURCE PROVENANCE AND RUNTIME VERIFICATION.** The local owner-designated Web archive bytes are now independently verified; the current Dropbox revision itself was not re-downloaded/rehashed.
 
 The Day 2 work was advanced as far as the available evidence safely permits. The user-provided Dropbox link was inspected and resolves to `/ZARID/TEMP-TRANSFER-20261212/final-zarid-offline-working.zip`, size **93,469,205 bytes**, matching the recorded expected byte count. Dropbox reports a content hash of `441c585d0a4930670982545c58c868a8788c423ce1d458a46f145fc9453f88d6`; this is Dropbox's content_hash, **not** the owner-provided SHA-256 and must not be compared as if it were SHA-256. The available Dropbox text-fetch route rejects the 93 MB archive because its maximum supported file size is 5 MiB. The execution environment could not establish direct network access to retrieve the binary. Therefore the owner-provided SHA-256 `a6fd311d49fdf53cfb36f39c3e297cb58f0529ee2fc5002a1cd1dcbaadfad99d` remains **UNVERIFIED** and the archive was not extracted or inspected in this turn.
 
@@ -19,10 +19,10 @@ The GitHub organization search found three repositories: `geram-icp/geram`, `ger
 |---|---|---|---|
 | D2.1 | Recover exact maintainable Backend source revision | **BLOCKED** | No matching source revision/repository or source-to-runtime provenance established. |
 | D2.2 | Reproducible build in disposable environment | **BLOCKED** | D2.1 prerequisite absent; historical build script reportedly deletes `dist`; destructive build was not run. |
-| D2.3 | WebSocket route authorization review | **DESIGN PREPARED; REVALIDATION BLOCKED** | Historical private-socket findings retained as unverified against the new canonical Web archive. Deny-by-default acceptance criteria documented below. |
-| D2.4 | Gateway webhook signature/replay review | **DESIGN PREPARED; REVALIDATION BLOCKED** | Historical conditional-signature and financial-credit concerns retained as unverified against the new canonical archive. |
+| D2.3 | WebSocket route authorization review | **CONFIRMED STATIC P0; REMEDIATION BLOCKED** | Current owner-designated archive confirms caller-controlled query identity reaches private user-scoped handlers. |
+| D2.4 | Gateway webhook signature/replay review | **CONFIRMED STATIC P0; REMEDIATION BLOCKED** | Current owner-designated archive confirms fail-open signature paths, PayFast ITN fail-open and 2Checkout self-credit/wallet mutation findings. |
 | D2.5 | P0/P1 remediation and regression tests | **DESIGN ONLY** | Test and repair acceptance matrix prepared; no Backend patch without matching maintainable source. |
-| D2.6 | Deposit/withdrawal/transfer/refund/fee trace | **PARTIAL / BLOCKED** | Prior static trace identifies route families, but handler-to-service-to-ledger execution paths are not revalidated against current canonical bytes. |
+| D2.6 | Deposit/withdrawal/transfer/refund/fee trace | **PARTIAL — STATIC TRACE COMPLETE FOR KEY PATHS** | Current archive Spot deposit, withdrawal, order and gateway paths inspected; full runtime/ledger trace remains open. |
 | D2.7 | Vendor/provider/legal/geographic constraints | **PARTIAL** | Existing architecture decisions retained; no new provider behavior or legal eligibility is inferred. |
 
 ## D2.3 — WebSocket authorization: required remediation contract
