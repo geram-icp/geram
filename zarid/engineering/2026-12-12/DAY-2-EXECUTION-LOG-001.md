@@ -3,7 +3,7 @@
 **Date:** 2026-12-12  
 **Roadmap:** [Seven-Day Execution Roadmap](ZARID-7-DAY-EXECUTION-ROADMAP-v1.0.md)  
 **Detailed outcome:** [Day 2 Execution Report 001](DAY-2-EXECUTION-REPORT-001.md)  
-**Status:** PARTIAL / BLOCKED — source provenance and canonical Web binary access unresolved.
+**Status:** PARTIAL / BLOCKED — maintainable Backend source provenance and runtime verification remain unresolved; local owner-designated Web archive bytes are verified.
 
 ## Execution summary
 
@@ -15,10 +15,10 @@ Day 2 was advanced through repository discovery, source-provenance checks, threa
 |---|---|---|
 | D2.1 Recover exact maintainable Backend source revision | BLOCKED | No matching source revision/repository or source-to-runtime provenance established. |
 | D2.2 Reproducible build in disposable environment | BLOCKED | D2.1 unresolved; historical `bundle` script reportedly deletes `dist`; no destructive build executed. |
-| D2.3 WebSocket authorization review | DESIGN PREPARED / REVALIDATION BLOCKED | Deny-by-default and per-resource authorization acceptance contract documented; canonical source not available for revalidation. |
-| D2.4 Gateway webhook integrity | DESIGN PREPARED / REVALIDATION BLOCKED | Mandatory raw-body signature, replay, idempotency, ledger atomicity and recovery requirements documented. |
+| D2.3 WebSocket authorization review | CONFIRMED STATIC P0 / REMEDIATION BLOCKED | Current owner-designated archive confirms caller-controlled query identity reaches private user-scoped WebSocket handlers. |
+| D2.4 Gateway webhook integrity | CONFIRMED STATIC P0 / REMEDIATION BLOCKED | Current owner-designated archive confirms multiple fail-open signature paths, PayFast ITN fail-open, 2Checkout self-credit and wallet/ledger bypass findings. |
 | D2.5 P0/P1 remediation and regression tests | DESIGN ONLY | Prioritized remediation/test matrix recorded; no source patch or test execution. |
-| D2.6 Financial mutation trace | PARTIAL / BLOCKED | Operation-level trace template and acceptance evidence defined; current handler-to-ledger paths not revalidated. |
+| D2.6 Financial mutation trace | PARTIAL — STATIC TRACE COMPLETE FOR KEY SPOT/GATEWAY PATHS | Spot deposit, withdrawal, order and fiat gateway mutation paths inspected; runtime tests and complete ledger trace remain open. |
 | D2.7 Vendor/provider/legal constraints | PARTIAL | Existing provider decisions preserved; no new eligibility or provider behavior inferred. |
 
 ## Canonical Web ZIP access attempt
