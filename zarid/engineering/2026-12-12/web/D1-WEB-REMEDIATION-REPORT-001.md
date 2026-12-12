@@ -50,7 +50,7 @@ The original archive was not modified. The patch is a reviewable candidate only;
 
 ## Artifact identity
 
-- Review patch ZIP SHA-256: `b3ac45277d7976d0163c539e3110018272dd35d3b88a4866dfbc6991d2f77229`
+- Review patch ZIP SHA-256: `00d7435bc29461460e955e7ba1fc1d487c2b8cb7e866146b798556dfa9ff2791`
 - Local review artifacts: `ZARID-WEB-DAY1-PATCH.zip` and `ZARID-WEB-DAY1-REPORT.md` (the latter is this report's companion copy).
 - The GitHub engineering workspace stores this evidence; it is not asserted to be the product's source-code repository.
 
