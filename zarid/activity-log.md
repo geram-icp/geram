@@ -133,3 +133,15 @@ Never record credentials, private keys, access tokens, customer personal data, o
 - Documentation/planning only. No application source, API, database, customer funds, wallet, ledger, Canister, mainnet, Production configuration, running service, banking partner or external transaction was changed or activated.
 - Execution program commit: ce5002417afccc4299f7f723383e3f54f8db8b59.
 - Backlog link commit: c2cc2fe7cdd7dd99bf5ae0244753d1ed57006e25.
+
+
+## 2026-12-12 — Stage zero execution started: initial cross-client API trace
+
+- Reused the previously verified canonical `final.zip` and mobile archive identities; no full archive re-audit was performed.
+- Inspected the archived OpenAPI specification (462 paths), compiled backend route artifacts, and Flutter mobile data sources for the critical authentication, wallet, deposit, withdrawal, transfer, transaction-history and Spot-order journeys.
+- Added `operations/stage-zero-initial-cross-client-api-trace.md` with source paths, initial route mapping, contract observations, P0/P1 findings, unresolved items and next steps.
+- Recorded concrete archive-level issues for follow-up: mobile refresh route not matched to the archived auth/OpenAPI inventory; registration referral field optionality differs between mobile request construction and OpenAPI schema; auth response/header logging exposes sensitive data; Spot order client fabricates a success-like fallback object when the response shape is unexpected.
+- Updated ZB-003, MOB-003 and UNI-001 to IN PROGRESS. Full web mapping, complete mobile mapping, backend ledger/service trace, authorization trace, deployed source provenance and live runtime verification remain open.
+- Inspection was offline and read-only. No application source, configuration, database, wallet, ledger, customer data, Canister, mainnet, Production service or external transaction was changed.
+- Stage-zero trace document commit: fcacc999b1b8263fe6207bbc3e0b20f17e7899b1.
+- Backlog update commit: d4cc512dc120f7c1ed577037bb619294415027e7.
