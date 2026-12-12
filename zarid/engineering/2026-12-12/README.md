@@ -105,3 +105,8 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 
 - [Cross-Client Readiness and Parity Matrix 001](CROSS-CLIENT-READINESS-PARITY-MATRIX-001.md) — consolidates recorded Web and Mobile evidence by domain, separates client containment from backend proof, defines API parity fields and immediate shared work packages.
 - Decision remains: Web, Android, iOS and unified ZARID are NOT RELEASE READY. No release gate is promoted based solely on client-side controls.
+
+## Day 3 API contract and cross-client test plan
+
+- [Day 3 API Contract and Cross-Client Test Plan 001](DAY-3-API-CONTRACT-AND-CROSS-CLIENT-TEST-PLAN-001.md) — defines a common API inventory schema, operation request/response semantics, Web/Android/iOS parity acceptance, and contract/auth/idempotency/financial/recovery test groups.
+- This is a contract and test plan only. Exact current archive bytes, backend source provenance, implementation and test execution remain blocked/open. No release gate is promoted by this document.
