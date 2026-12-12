@@ -84,3 +84,16 @@ ZARID shall include market intelligence, marketing/campaign operations, CRM, sal
 MLM is not presumed lawful or enabled. Referral and multi-level compensation are separate plan types; MLM remains disabled until jurisdiction-specific legal review, transparent plan design, anti-pyramid/fraud controls and separate explicit approval. Commissions are liabilities calculated by a dedicated domain and posted only through approved ledger commands. Agents, agencies and developers receive no custody, treasury, signing or ledger-write authority. Market success is measured by verified, reconciled ZAR utility and repeat usage, not vanity metrics.
 
 This ADR authorizes documentation and design only, not implementation, campaigns, recruitment, partner activation, commission payments, grants, marketplace publication or production API issuance.
+
+
+## ADR-012 — One ZARID product across web, Android and iOS (2026-12-12)
+
+**Status:** Accepted as target architecture and design baseline; implementation and release remain separately gated.
+
+ZARID shall be delivered as one coordinated product through the web client at `zarid.ir`, Android and iOS. All clients share the same backend domain authority, identity/customer model, versioned API contracts, financial state machines, ledger authority, capability policy, product terminology and release governance. Platform-specific presentation and device integrations are permitted; duplicated client-side business/financial rules are not.
+
+The existing Modular Monolith remains the target backend unless evidence and a separately approved ADR justify a change. Contract-first API governance is required: inventory actual handlers and client calls, publish verified OpenAPI contracts, generate Dart and TypeScript clients, test compatibility and use controlled adapters for legacy routes. No route migration is inferred from matching path names.
+
+Mobile sessions are per-device sessions for the same identity, with platform secure storage and server-side revocation. Financial state and balances remain server/ledger authoritative. Real-time events are non-authoritative updates and require reconciliation with server state.
+
+The current mobile archive's demo endpoint, Android release manifest/signing, placeholder refresh-token and sensitive-log findings remain release blockers. iOS release configuration requires separate verification. This ADR authorizes documentation and design only; no source changes, deployment, signing, store submission, mainnet action or Production release is authorized.
