@@ -141,3 +141,22 @@ The evidence-based static assessment is maintained in [mobile-application-assess
 | MOB-006 | ZAR/ICP mobile integration design | Approved ICRC contract, asset identity, account lifecycle, finality/recovery and ZAR user journey | P1 | PENDING APPROVAL |
 
 Release remains blocked until all P0 findings are remediated, tested on release artifacts and explicitly accepted. The static archive review is not proof of deployed app behavior.
+
+## 14. Unified web, Android and iOS delivery workstream
+
+The binding target is one ZARID product across `zarid.ir`, Android and iOS. Detailed architecture and acceptance requirements are in [unified-web-mobile-architecture.md](unified-web-mobile-architecture.md). These tasks extend MOB-001..006 and the existing P0/P1 platform backlog; they do not authorize implementation or release.
+
+| ID | Task | Required deliverable / exit evidence | Priority | Status |
+|---|---|---|---|---|
+| UNI-001 | Cross-client source and runtime inventory | Trace web/mobile/backend modules, deployed provenance, API calls and data ownership | P0 | PLANNED |
+| UNI-002 | Canonical API contract and code generation | Verified OpenAPI, shared schemas, Dart/TypeScript clients, contract diff and compatibility CI | P0 | PLANNED |
+| UNI-003 | Shared identity and device-session policy | One identity model; per-device sessions; MFA/recovery/refresh/revocation tests | P0 | PLANNED |
+| UNI-004 | Environment and app identity alignment | Dev/staging/prod configuration, ZARID app IDs/branding, deep links, signing and secure public config | P0 | BLOCKED pending approved identifiers and mobile release remediation |
+| UNI-005 | Financial journey parity | Cross-client wallet/deposit/withdraw/transfer/FX/order state machine tests tied to authoritative ledger | P0 | PLANNED |
+| UNI-006 | Capability and feature-policy service | Server-published entitlements, app compatibility, maintenance and feature flags; authorization remains server-side | P1 | PLANNED |
+| UNI-007 | Shared design language and localization | Design tokens, terminology, status/error patterns, RTL/LTR, accessibility and platform adaptation | P1 | PLANNED |
+| UNI-008 | Realtime, offline and notification consistency | Authenticated event contract, REST reconciliation, bounded retries, notification preferences and delivery semantics | P1 | PLANNED |
+| UNI-009 | Cross-client CI and coordinated release governance | Compatibility matrix, signed reproducible builds, SBOM, staged rollout/rollback and separate release approvals | P1 | PLANNED |
+| UNI-010 | Android and iOS parity acceptance | Synthetic-account test matrix across web/Android/iOS including upgrade and session revocation | P1 | PLANNED |
+
+**Sequencing:** UNI-001 + MOB-003 first; then UNI-002; in parallel, MOB-001/MOB-002 and UNI-003/004 design; then MOB-004/UNI-005; then experience and release work. Do not start a financial UI rewrite before its API contract and server state machine are verified. No estimate or launch date is committed until UNI-001 is complete.
