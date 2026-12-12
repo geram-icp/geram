@@ -110,3 +110,14 @@ Never record credentials, private keys, access tokens, customer personal data, o
 - Added `mobile-application-assessment.md`, registered MOB-001 through MOB-006 in the implementation backlog, and added the mobile client/financial-authority boundary to target architecture.
 - Static inspection/documentation only. No app source, archive, database, customer data, wallet, ledger, canister, production config, service, external API or financial operation was changed. No release or deployment is authorized.
 - Assessment document commit: `91ba4e46c552c0834dfe62a4241e19dd0615b6a7`.
+
+
+## 2026-12-12 — Unified ZARID web, Android and iOS architecture approved as design baseline
+
+- Recorded ADR-012: ZARID is one coordinated product across `zarid.ir`, Android and iOS, sharing backend domain authority, identity, versioned API contracts, financial state machines, ledger authority, capability policy and release governance.
+- Added `unified-web-mobile-architecture.md` with target topology, contract-first API/code-generation policy, session/security model, environment alignment, financial and realtime consistency, shared experience requirements, release coordination and cross-client acceptance matrix.
+- Extended `target-system-architecture.md` with section 20 and registered UNI-001 through UNI-010 in the implementation backlog.
+- Preserved Modular Monolith, authoritative ledger and no-client-financial-authority constraints. Explicitly prohibited unverified route rewrites and premature mobile-specific backend duplication.
+- Static archive findings remain release blockers; iOS release-specific configuration is pending dedicated inspection.
+- Documentation and design baseline only. No application source, API, database, customer data, wallet, ledger, canister, production configuration, running service, signing key, deployment or store submission was changed or authorized.
+- Unified architecture document commit: `5e9eb573c11f71fe570140590ef856e5ed3a36fc`.
