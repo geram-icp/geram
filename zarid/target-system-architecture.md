@@ -555,3 +555,19 @@ The Flutter mobile artifact is assessed separately in [mobile-application-assess
 The client may present account and transaction state and submit authenticated commands, but it must not determine authoritative balances, authorize withdrawals, post ledger entries, custody private keys on behalf of the platform, or treat a displayed token denomination as proof of backing or redeemability. All financial state transitions must be validated and recorded by approved backend/domain services and the authoritative ledger.
 
 Mobile release acceptance is gated by environment-specific API configuration, Android/iOS release packaging and signing, authentication/session lifecycle, exact API contract mapping, secure logging, financial-flow idempotency and authorization, test evidence, and release provenance. The current mobile archive has static-review release blockers recorded in the assessment; therefore it is not approved as a Production release baseline. This assessment does not authorize implementation, signing, deployment, app-store submission, canister operations or any Production action.
+
+## 20. Unified web, Android and iOS product architecture
+
+ZARID is one product delivered through the `zarid.ir` web client and Android/iOS applications. All clients share the backend domain authority, identity/customer model, versioned API contracts, financial state machines, authoritative ledger, server-owned capability policy, product terminology and coordinated release governance. Platform-specific presentation and device integrations may differ; business rules and financial authority must not be duplicated in clients.
+
+The detailed binding target, topology, API contract governance, identity/session policy, environment configuration, financial/realtime consistency, shared experience system, release gates and cross-client acceptance matrix are specified in [unified-web-mobile-architecture.md](unified-web-mobile-architecture.md).
+
+Key constraints:
+- Retain the approved Modular Monolith as the backend target; do not introduce a separate mobile backend or microservices without evidence and a separately approved decision.
+- Establish a verified OpenAPI contract from actual backend handlers and schemas. Generate Dart and TypeScript clients from the same contract; maintain compatibility adapters for legacy paths rather than assuming or mass-renaming routes.
+- One user identity with individually revocable browser/device sessions. Mobile credentials use platform secure storage; refresh credentials must be server-issued and never placeholders.
+- Balances, fees, limits, authorization, settlement and transaction states are server/ledger authoritative. WebSocket messages are updates, not the source of truth.
+- Use environment-specific configuration, server-published capability policy, shared design/language standards and coordinated CI/release gates.
+- The current mobile archive's static release blockers and the pending iOS-specific inspection remain documented in the mobile assessment. No Production release is approved.
+
+This section and its detailed specification authorize architecture/design and backlog planning only. Source implementation, API migration, signing, deployment, app-store submission, financial operations and mainnet actions require their respective evidence and explicit approvals.
