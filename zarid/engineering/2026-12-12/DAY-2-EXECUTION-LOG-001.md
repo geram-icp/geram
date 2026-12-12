@@ -40,3 +40,15 @@ GitHub organization search returned three repositories: `geram-icp/geram`, `gera
 No Production/server/database/customer/provider transaction/Mainnet/store action. No backend source/runtime modification. No destructive build/clean. No secret values committed.
 
 **Day 2 closeout: NOT COMPLETE.** Continue only after canonical archive bytes and matching maintainable Backend source are available and verified.
+
+
+## HamiFund repository boundary and financial-core readiness review — 2026-12-12
+
+- Reviewed `geram-icp/HamiFund` at master commit `160a5f6a977d6367729342268e8b06f5fd492649`.
+- Confirmed HamiFund is a Motoko ICP canister (`dfx.json` entrypoint `backend/src/main.mo`), not the matching source revision for ZARID's archived Node/TypeScript compiled backend. Do not use it to claim ZARID backend provenance.
+- Current HamiFund canister exposes query-only `health` and `ledgerVerification`; the latter invokes a source-level test runner. No public financial command API or durable posting endpoint is exposed by current `main.mo`.
+- Static code review identified pre-production blockers: caller identity is not bound to actual IC caller principal in PostingAuthorization; Idempotency module validates only non-empty key; ledger store is in-memory; command handler returns a Pending posting intent but does not commit it to persistent ledger storage; event-entry identity invariant is incomplete.
+- HamiFund design docs are aligned with the approved command/query, event/ledger, projection and adapter principles, but current implementation is prototype-level and not production financial authority.
+- Detailed evidence: [HamiFund financial-core readiness review 001](hamifund-financial-core-readiness-review-001.md).
+- Read-only review only; no HamiFund source change, canister call/deployment, Mainnet, customer, wallet, ledger, provider, Production or database operation.
+- D2.1 ZARID Node backend source provenance remains BLOCKED; HamiFund is explicitly not a substitute.
