@@ -82,3 +82,8 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 
 - [Web Day 1 verification and remediation report](web/D1-WEB-REMEDIATION-REPORT-001.md) — canonical Web archive hash/integrity independently verified; safe inventory completed; seven isolated source changes and focused static checks recorded.
 - Web remains **PARTIAL / NOT RELEASE READY**: full framework build/tests, missing source modules, backend provenance, server-side WebSocket authorization and financial integrity gates remain open.
+
+
+## Financial-core and repository-boundary review
+
+- [HamiFund financial-core readiness review 001](hamifund-financial-core-readiness-review-001.md) — confirms HamiFund is a separate Motoko/ICP prototype, not ZARID's Node backend source; documents caller-bound authorization, durable idempotency, persistent posting and API exposure blockers.
