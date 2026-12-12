@@ -60,3 +60,10 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 - [Day 1 Execution Log 001](DAY-1-EXECUTION-LOG-001.md) — task-level execution status and evidence checklist.
 
 **Execution control:** Day 1 is IN PROGRESS. D1.1 (obtaining the exact archive bytes) is BLOCKED pending attachment of the two owner-designated ZIPs or an authorized raw-byte path. The previously recorded hashes remain owner-provided and have not been independently recomputed. Production and deployment remain unauthorized.
+
+
+## Detailed Day 1 execution control
+
+- [Day 1 Detailed Execution Playbook v1.0](DAY-1-DETAILED-EXECUTION-PLAYBOOK-v1.0.md) — 17 work packages (D1.1–D1.17), acceptance criteria, archive integrity and safe extraction, historical remediation carry-forward checks, Backend/API/security/financial audits, Web/Mobile readiness, toolchain, secrets, architecture conformance, timeboxes and seven-day alignment.
+- The owner will attach the two canonical working ZIPs after this plan is recorded. D1.1 remains BLOCKED until exact bytes are available; owner-provided hashes are not independently verified.
+- Historical findings from final.zip and zarid-mobile.zip are to be revalidated against the canonical working ZIPs, not presumed to persist and not blindly reapplied.
