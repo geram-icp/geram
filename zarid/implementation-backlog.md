@@ -125,3 +125,19 @@ The following design packages are added as planning items. They are not implemen
 | MG-009 | Legal, privacy and marketing-claims matrix | Jurisdiction-by-jurisdiction controls for campaigns, referrals/MLM, agencies, APIs and products | MG-001 through MG-008 | P0/P2 gate | PLANNED |
 
 MG-004 cannot progress to implementation or activation without separate approval. MLM requires independent jurisdiction-specific legal review; a single-level referral plan must remain distinguishable from any multi-level plan. Commission accruals and payouts must use approved ledger posting commands. No marketing claim, partner activity, grant or production API may bypass the relevant release gates.
+
+
+## 12. Mobile application assessment and release gates
+
+The evidence-based static assessment is maintained in [mobile-application-assessment.md](mobile-application-assessment.md). The following work packages are registered from the verified `zarid-mobile.zip` archive. They are planning and remediation-design tasks only; they do not authorize source changes or a Production release.
+
+| ID | Task | Required evidence / deliverable | Priority | Status |
+|---|---|---|---|---|
+| MOB-001 | Mobile environment and release packaging audit | Approved environment flavors/origins, merged Android manifest, release signing plan, app identity and iOS release configuration | P0 | BLOCKED — archive has demo API origin, INTERNET permission only in debug manifest, and debug signing for release |
+| MOB-002 | Authentication and session lifecycle | Exact backend token contract; real refresh-token handling; expiry/rotation/revocation; 401 concurrency; logout; secure storage and redacted logs | P0 | BLOCKED — placeholder refresh token and sensitive logging found |
+| MOB-003 | Mobile-to-backend API contract matrix | Every repository call mapped to exact backend method/path, request/response schema, auth, errors, pagination and idempotency | P0 | PLANNED |
+| MOB-004 | Wallet and financial-flow safety | Wallet/deposit/withdraw/transfer state machines; authoritative ledger boundary; retry/idempotency; step-up authorization; reconciliation behavior | P0 | PLANNED |
+| MOB-005 | Build, test and release quality baseline | Flutter analyzer/build evidence, unit/widget/integration tests, device matrix, SBOM/dependency review and signed artifact provenance | P1 | PLANNED |
+| MOB-006 | ZAR/ICP mobile integration design | Approved ICRC contract, asset identity, account lifecycle, finality/recovery and ZAR user journey | P1 | PENDING APPROVAL |
+
+Release remains blocked until all P0 findings are remediated, tested on release artifacts and explicitly accepted. The static archive review is not proof of deployed app behavior.
