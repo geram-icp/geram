@@ -165,3 +165,22 @@ The active engineering branch and issue #3 identify `final-zarid-offline-working
 - No deployment, restart, migration, payment, withdrawal, transfer, exchange order, Mainnet operation or app-store submission was performed.
 - No valid backend build or runtime test is claimed.
 - **Decision: NOT RELEASE READY. All listed P0 findings remain OPEN.** Client-side containment cannot close these server-side defects.
+
+## Addendum 1 — the archived WalletService is not a general double-entry ledger
+
+### BE-LEDGER-001 — No general journal/accounting ledger is evidenced for customer financial postings
+
+**Priority:** P0  
+**Paths:**
+- `models/finance/`: the archived finance model set contains `wallet.ts`, `transaction.ts`, `walletData.ts`, `walletPnl.ts`, `currency.ts`, `depositGateway.ts`, `depositMethod.ts`, `withdrawMethod.ts` and `adminProfit.ts`; no general `account`, `journal`, `journalEntry` or financial operation model is present in this scoped model directory.
+- `dist/src/services/wallet/WalletService.js`, lines 186–238 and 240–300.
+- `dist/src/services/wallet/LedgerService.js`, lines 18–49 and 108–114.
+- `models/ext/ecosystem/ecosystemPrivateLedger.ts`.
+
+**Evidence:** The WalletService credit/debit paths lock a wallet, update its single `balance` field, create one `transaction` row and write an audit log. They do not create a balanced debit/credit journal across owned ledger accounts. The only model named `ecosystemPrivateLedger` stores a single `offchainDifference` per wallet/index/currency/chain/network; the compiled `LedgerService` updates that difference and its `reconcileLedger` method only calculates/logs a discrepancy and returns `adjusted: false`. It is an ecosystem on/off-chain difference tracker, not a general double-entry financial ledger. Its `offchainDifference` field is also DOUBLE.
+
+**Impact:** The archived financial core cannot demonstrate the Master Register's requirements for a Chart of Accounts, balanced journals, separate customer liabilities/safeguarded assets/treasury/provider balances, immutable postings, linked reversals, or journal-level reconciliation. Transaction history plus mutable wallet balance and an audit log are not equivalent to double-entry accounting.
+
+**Acceptance:** Introduce a versioned general ledger domain with a Chart of Accounts, asset/currency-specific balanced journals, immutable entries, unique operation-to-journal posting, atomic operation/status/outbox commit, linked reversal/adjustment journals, exact money representation, and reconciliation across wallet/customer liability, safeguarded assets, treasury, banks, providers and on-chain assets. Wallet balances must become rebuildable projections, not the accounting authority. No live schema migration is authorized in this phase.
+
+**Validation limit:** This is a static archive/model inventory finding. It does not assert what an external accounting system or live deployment may separately provide; no such integration is evidenced in this archive review.
