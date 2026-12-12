@@ -155,7 +155,11 @@ No valid TypeScript/lint/Jest/build result is claimed. Dependencies are absent, 
 6. Rework Spot order lifecycle to reserve locally before provider submission and reconcile all unknown outcomes.
 7. Only then run disposable non-production integration/concurrency/recovery tests and independent review.
 
-## 7. Safety and release decision
+## 7. Governance cross-branch note
+
+The active engineering branch and issue #3 identify `final-zarid-offline-working.zip` and `zarid-mobile-offline-working.zip` as the owner-designated working baselines, superseding the former ZIPs for this engineering scope. The default `main` branch decision log still contains an older archive-baseline statement. This review follows the later owner-designated transition recorded on the active engineering branch; the default-branch documentation discrepancy remains to be harmonized in a separately reviewed documentation change. No baseline is silently substituted.
+
+## 8. Safety and release decision
 
 - No source file, package manifest, schema, database, customer wallet, provider account, ICP canister or Production service was changed.
 - No deployment, restart, migration, payment, withdrawal, transfer, exchange order, Mainnet operation or app-store submission was performed.
