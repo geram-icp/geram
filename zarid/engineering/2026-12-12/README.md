@@ -117,3 +117,7 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 - [Backend Source Provenance and Build Gate ADR-001](BACKEND-SOURCE-PROVENANCE-AND-BUILD-GATE-ADR-001.md) — formalizes the closed build gate, source recovery paths, required evidence and prohibited destructive build actions.
 - [P0 Regression Test Traceability Matrix 001](P0-REGRESSION-TEST-TRACEABILITY-MATRIX-001.md) — maps authentication, WebSocket, webhook, ledger, SPOT, withdrawal, parity and reconciliation controls to deterministic acceptance tests.
 - Both documents are **design/control records only**. No new Backend implementation or regression test execution is claimed. Build and release gates remain CLOSED / NOT READY until source provenance and exact canonical archive bytes are established.
+
+## Backend source repository boundary review
+
+- [Backend Source Repository Boundary Review 001](BACKEND-SOURCE-REPOSITORY-BOUNDARY-REVIEW-001.md) — read-only inspection of the known GERAM-ICP ZAR, HamiFund and engineering repositories. Neither ZAR nor HamiFund is the missing maintainable Node/TypeScript source revision for the archived ZARID runtime; G1 remains BLOCKED.
