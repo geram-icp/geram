@@ -107,3 +107,13 @@ Use [DAY-1-DETAILED-EXECUTION-PLAYBOOK-v1.0.md](DAY-1-DETAILED-EXECUTION-PLAYBOO
 - No server/Production/database/customer/provider/Mainnet/store action was performed.
 
 - GitHub evidence commit: [2b7e4fba92b848c2b91df5acd6159538c6849c2f](https://github.com/geram-icp/geram/commit/2b7e4fba92b848c2b91df5acd6159538c6849c2f); report-index correction commit: [fa4e5e7e7d41c8eef3c95211040835f57721ca9f](https://github.com/geram-icp/geram/commit/fa4e5e7e7d41c8eef3c95211040835f57721ca9f).
+
+
+## Web archive Dropbox access recheck — 2026-12-12
+
+- The owner supplied a Dropbox shared link for the exact canonical Web filename.
+- Dropbox link metadata resolves to `/ZARID/TEMP-TRANSFER-20261212/final-zarid-offline-working.zip`, size 93,469,205 bytes, matching the expected byte count.
+- Dropbox reports content_hash `441c585d0a4930670982545c58c868a8788c423ce1d458a46f145fc9453f88d6`; this is Dropbox's content hash, not the owner-provided SHA-256.
+- Dropbox text extraction rejected the 93 MB ZIP because the supported extraction limit is 5 MiB. Binary retrieval into the inspection environment was unsuccessful.
+- Owner-provided SHA-256 `a6fd311d49fdf53cfb36f39c3e297cb58f0529ee2fc5002a1cd1dcbaadfad99d` remains UNVERIFIED. The archive was not extracted or inspected.
+- D1.1/D1.2 remain PARTIAL/BLOCKED for the Web archive. No mismatch is asserted; independent integrity verification is simply incomplete.
