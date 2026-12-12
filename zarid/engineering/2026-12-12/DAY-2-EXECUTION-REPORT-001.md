@@ -135,3 +135,13 @@ A route or Swagger entry is not proof of a correct financial workflow. No custom
 - No destructive clean/build command was run.
 - No secrets or customer data were added to GitHub.
 - **Day 2 is not complete and no release-readiness claim is made.**
+
+## Addendum — owner-designated working archive revalidated and backend paths inspected
+
+This addendum supersedes the earlier statement in this report that the Web archive bytes were unavailable. The exact local `final-zarid-offline-working.zip` is now present in the inspection runtime: 93,469,205 bytes; independently recomputed SHA-256 `a6fd311d49fdf53cfb36f39c3e297cb58f0529ee2fc5002a1cd1dcbaadfad99d`; `unzip -t` PASS. The current Dropbox revision was not independently downloaded/rehashed in this step.
+
+The backend under `opt/zarid-deploy/backend/` was extracted read-only. Inventory shows 215 TypeScript files outside `dist/`, only 2 under `backend/src/`, 1,940 compiled JavaScript files under `dist/`, including 1,617 compiled API route files and 39 compiled service files. The archive does not provide matching TypeScript route sources for the compiled route tree. `node_modules` is absent. No clean/build/test command was run.
+
+Static review confirmed release-blocking findings: (1) private `/api/user` WebSocket identity can be selected through query `userId` when route metadata omits `requiresAuth`; notifications are then queried for that identity; (2) SPOT deposit sets status COMPLETED before calling a wallet-credit helper without its required idempotency key; (3) the non-auto-approved Spot withdrawal path has a COMPLETED debit but returns “pending approval”, while admin handlers accept only PENDING; (4) Spot orders are submitted to the external provider before local reserve/debit; (5) wallet/transaction money fields use DOUBLE; and (6) idempotency uses JSON-text LIKE lookup before wallet lock without a dedicated unique operation record.
+
+Full evidence, paths, line ranges, impact and acceptance criteria are in [Backend Day 2 review 001](backend/D2-BACKEND-SECURITY-FINANCIAL-REVIEW-001.md). This remains static archive review, not runtime verification. D2.1/D2.2 remain BLOCKED by source provenance; D2.4 gateway callback review remains open; no source patch or test execution is claimed.
