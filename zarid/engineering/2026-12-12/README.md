@@ -146,3 +146,5 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 - No provider sandbox/live API call or payment operation was performed. Gateway routes remain NOT RELEASE READY pending source recovery, permanent fixes and provider-specific tests.
 
 - Gateway follow-up: the authenticated PayFast and Authorize.Net verify endpoints also trust caller-supplied status/local pending references without provider-authoritative server-side verification. See Addendum 1 in [Gateway Webhook Review 001](backend/D2-GATEWAY-WEBHOOK-REVIEW-001.md). The 2Checkout, PayFast and Authorize.Net customer-facing verify routes are all P0 self-credit blockers.
+
+- Backend financial-core follow-up: the archived WalletService is not a general double-entry ledger; the only `ecosystemPrivateLedger` tracks ecosystem off-chain difference. See BE-LEDGER-001 in [Backend Day 2 review 001](backend/D2-BACKEND-SECURITY-FINANCIAL-REVIEW-001.md). Chapter 5's general ledger gate remains BLOCKED.
