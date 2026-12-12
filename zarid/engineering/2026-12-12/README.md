@@ -99,3 +99,9 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 
 - [P0 Security and Financial Remediation Specification v1.0](P0-SECURITY-FINANCIAL-REMEDIATION-SPEC-v1.0.md) — durable idempotency, ledger invariants, gateway webhook verification, SPOT deposit/order state machines, UNKNOWN outcome handling, WebSocket authorization, session contract, cross-client API parity and acceptance tests.
 - This is a normative implementation contract. It does not claim that backend code patches have been applied. Exact backend source/runtime provenance remains a hard prerequisite.
+
+
+## Unified Web / Mobile readiness
+
+- [Cross-Client Readiness and Parity Matrix 001](CROSS-CLIENT-READINESS-PARITY-MATRIX-001.md) — consolidates recorded Web and Mobile evidence by domain, separates client containment from backend proof, defines API parity fields and immediate shared work packages.
+- Decision remains: Web, Android, iOS and unified ZARID are NOT RELEASE READY. No release gate is promoted based solely on client-side controls.
