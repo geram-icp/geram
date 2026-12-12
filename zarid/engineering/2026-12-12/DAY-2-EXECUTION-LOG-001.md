@@ -60,3 +60,11 @@ No Production/server/database/customer/provider transaction/Mainnet/store action
 - Confirmed static P0 findings in [Backend Day 2 review 001](backend/D2-BACKEND-SECURITY-FINANCIAL-REVIEW-001.md): unauthenticated WebSocket identity via caller-supplied `userId`; SPOT deposit marked COMPLETED before a wallet-credit call that throws because its required idempotency key is omitted; withdrawal approval response/state mismatch; Spot provider order submission before local reservation/debit; money-bearing DOUBLE fields; and LIKE-based idempotency lookup.
 - D2.3 is now CONFIRMED STATIC P0 against the current owner-designated archive, not merely a historical finding. D2.1/D2.2 remain BLOCKED. D2.4 gateway review is still OPEN and is not certified by this report. D2.5 remains design/assessment only; no source patch or test execution.
 - No source, database, server, Production, provider, wallet, ICP/Mainnet or app-store action was performed. No runtime exploit or live financial operation was attempted.
+
+## Fiat gateway callback review — 2026-12-12
+
+- D2.4 is now **CONFIRMED STATIC P0 / NOT RELEASE READY** against the owner-designated Web archive. Inventory: 15 gateway directories, 12 webhook handlers and 15 verify handlers.
+- [Gateway Webhook Review 001](backend/D2-GATEWAY-WEBHOOK-REVIEW-001.md) documents fail-open signature paths in 2Checkout, Adyen, Authorize.Net and Paysafe; PayFast continuing after failed server-side ITN validation; 2Checkout's authenticated verify endpoint trusting caller-supplied COMPLETE status without mandatory signature/provider confirmation; direct wallet balance mutation in 2Checkout and Paytm; missing local amount/currency comparison in Paytm; and Adyen's split status/credit transaction.
+- Paystack signature is mandatory, but the inspected handler reconstructs `JSON.stringify(body)` instead of verifying preserved raw request bytes. dLocal/iPay88/Paytm/PayU have mandatory signature/checksum checks in the inspected route; this is not full provider compliance certification.
+- D2.4 acceptance tests were not run. No provider sandbox/live API, payment, refund or customer balance was touched. No code patch was applied.
+- D2.1/D2.2 remain BLOCKED by maintainable source provenance. D2.5 remains assessment/design only.
