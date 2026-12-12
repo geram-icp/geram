@@ -102,7 +102,7 @@ All paths below are pinned to HamiFund commit `160a5f6a977d6367729342268e8b06f5f
 - [PostingCommandHandler.mo](https://github.com/geram-icp/HamiFund/blob/160a5f6a977d6367729342268e8b06f5fd492649/backend/src/Accounting/PostingCommandHandler.mo)
 - [Idempotency.mo](https://github.com/geram-icp/HamiFund/blob/160a5f6a977d6367729342268e8b06f5fd492649/backend/src/Ledger/Idempotency.mo)
 - [InMemoryStore.mo](https://github.com/geram-icp/HamiFund/blob/160a5f6a977d6367729342268e8b06f5fd492649/backend/src/Ledger/InMemoryStore.mo)
-- [Posting.mo](https://github.com/geram-icp/HamiFund/blob/160a5f6a977d6367729348b06f5fd492649/backend/src/Ledger/Posting.mo)
+- [Posting.mo](https://github.com/geram-icp/HamiFund/blob/160a5f6a977d6367729342268e8b06f5fd492649/backend/src/Ledger/Posting.mo)
 - [HamiFund API command/query contract](https://github.com/geram-icp/HamiFund/blob/160a5f6a977d6367729342268e8b06f5fd492649/docs/P0-API-COMMAND-QUERY.md)
 - [HamiFund event/ledger contract](https://github.com/geram-icp/HamiFund/blob/160a5f6a977d6367729342268e8b06f5fd492649/docs/P0-EVENT-LEDGER-CONTRACT.md)
 
