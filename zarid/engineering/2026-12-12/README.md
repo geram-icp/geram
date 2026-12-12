@@ -87,3 +87,15 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 ## Financial-core and repository-boundary review
 
 - [HamiFund financial-core readiness review 001](hamifund-financial-core-readiness-review-001.md) — confirms HamiFund is a separate Motoko/ICP prototype, not ZARID's Node backend source; documents caller-bound authorization, durable idempotency, persistent posting and API exposure blockers.
+
+
+## Current Dropbox link verification — 2026-12-12
+
+- [Dropbox canonical archive access checkpoint 002](DROPBOX-CANONICAL-ARCHIVE-ACCESS-CHECKPOINT-002.md) — both newly supplied links resolve to the expected ZIP filenames and byte sizes in `/ZARID/TEMP-TRANSFER-20261212/`; current Dropbox revision identities are recorded.
+- Important distinction: the Web archive's prior independent SHA-256 and safe ZIP inventory are documented in [Web Day 1 verification report](web/D1-WEB-REMEDIATION-REPORT-001.md). The newly supplied Dropbox revision has matching filename/size, but byte-for-byte equivalence to that prior verified copy has not been recomputed in this session. The recorded owner SHA-256 remains the expected digest.
+- The prior Mobile D1-R01..D1-R15 suite records independent verification of a 11,254,798-byte archive. The current Dropbox revision has matching filename/size; exact revision equivalence is not newly recomputed here.
+
+## P0 implementation contract
+
+- [P0 Security and Financial Remediation Specification v1.0](P0-SECURITY-FINANCIAL-REMEDIATION-SPEC-v1.0.md) — durable idempotency, ledger invariants, gateway webhook verification, SPOT deposit/order state machines, UNKNOWN outcome handling, WebSocket authorization, session contract, cross-client API parity and acceptance tests.
+- This is a normative implementation contract. It does not claim that backend code patches have been applied. Exact backend source/runtime provenance remains a hard prerequisite.
