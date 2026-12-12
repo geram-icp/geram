@@ -546,3 +546,12 @@ The target architecture includes a dedicated commercial-growth and ecosystem cap
 The logical module catalogue is extended by Market Intelligence & Strategy; Brand, Content & Communications; Campaign & Growth Operations; CRM & Lead Management; Sales & Deal Management; Channel, Agency & Partner Management; Referral & Commission Administration (with MLM disabled pending jurisdiction-specific legal review and separate approval); Customer Onboarding & Success; Developer Relations & Ecosystem (portal, sandbox, SDKs, API catalog, webhooks and certification); Product/Integration Marketplace; Ecosystem Grants; and Growth Analytics & Attribution.
 
 These domains may initially reside in the modular monolith. They must use shared identity, compliance, payment, ledger, notification and analytics contracts; they cannot create independent customer balances or bypass financial controls. Commercial agents and developers receive no custody, signing, treasury or ledger-write authority. The architecture distinguishes verified ZAR utility and settled economic activity from registrations, referral counts, speculative token transfers or vanity metrics.
+
+
+## 19. Mobile application boundary and release acceptance
+
+The Flutter mobile artifact is assessed separately in [mobile-application-assessment.md](mobile-application-assessment.md). It is a client application within the ZARID system boundary, not an independent financial authority.
+
+The client may present account and transaction state and submit authenticated commands, but it must not determine authoritative balances, authorize withdrawals, post ledger entries, custody private keys on behalf of the platform, or treat a displayed token denomination as proof of backing or redeemability. All financial state transitions must be validated and recorded by approved backend/domain services and the authoritative ledger.
+
+Mobile release acceptance is gated by environment-specific API configuration, Android/iOS release packaging and signing, authentication/session lifecycle, exact API contract mapping, secure logging, financial-flow idempotency and authorization, test evidence, and release provenance. The current mobile archive has static-review release blockers recorded in the assessment; therefore it is not approved as a Production release baseline. This assessment does not authorize implementation, signing, deployment, app-store submission, canister operations or any Production action.
