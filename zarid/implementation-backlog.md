@@ -160,3 +160,12 @@ The binding target is one ZARID product across `zarid.ir`, Android and iOS. Deta
 | UNI-010 | Android and iOS parity acceptance | Synthetic-account test matrix across web/Android/iOS including upgrade and session revocation | P1 | PLANNED |
 
 **Sequencing:** UNI-001 + MOB-003 first; then UNI-002; in parallel, MOB-001/MOB-002 and UNI-003/004 design; then MOB-004/UNI-005; then experience and release work. Do not start a financial UI rewrite before its API contract and server state machine are verified. No estimate or launch date is committed until UNI-001 is complete.
+
+
+## 15. Integrated ZAR, ICP, GERAM and neobank execution program
+
+The detailed execution program is maintained in [integrated-zar-icp-geram-neobank-execution-program.md](integrated-zar-icp-geram-neobank-execution-program.md). It consolidates the ZAR wallet, neobank partner proposition, ICP/ICRC infrastructure, GERAM/RWA, payments, markets, web/mobile parity, developer ecosystem and 12 coordinated workstreams into phased gates. It does not replace existing task IDs or authorize implementation/Production.
+
+Immediate sequencing remains: UNI-001 + MOB-003; P0 operational/source/financial evidence; TZA-001 + TZA-002 + ZB-101; mobile auth/release remediation design; asset/treasury/reconciliation and ICP verification; then cross-client financial journey parity. Partner, legal and GERAM feasibility discovery may proceed in parallel without financial activation.
+
+Additional work-package IDs are intentionally not duplicated here: the existing ZB, MOB, UNI, MG and TZA registers remain the controlling task identifiers. Feature disposition must use KEEP, CORRECT, IMPROVE, BUILD, PENDING APPROVAL or DEFER, with exact archive and test evidence.
