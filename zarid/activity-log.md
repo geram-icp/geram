@@ -158,3 +158,5 @@ Never record credentials, private keys, access tokens, customer personal data, o
 - Static validations passed for YAML/JSON/XML/plist/PNG, Podfile Ruby syntax, shell syntax, Gradle wrapper JAR and targeted security assertions.
 - Flutter/Dart/JDK/system Gradle/Xcode/CocoaPods were unavailable; analyzer, tests, APK/AAB and IPA builds were NOT RUN. The old `zarid-mobile.zip` bytes were unavailable for legacy delta. The canonical Web ZIP raw bytes remain inaccessible; unified Day 1 closeout remains partial.
 - No Production/server/database/customer/provider/Mainnet/app-store operation was performed.
+
+- GitHub evidence commit: [2b7e4fba92b848c2b91df5acd6159538c6849c2f](https://github.com/geram-icp/geram/commit/2b7e4fba92b848c2b91df5acd6159538c6849c2f); report-index correction commit: [fa4e5e7e7d41c8eef3c95211040835f57721ca9f](https://github.com/geram-icp/geram/commit/fa4e5e7e7d41c8eef3c95211040835f57721ca9f).
