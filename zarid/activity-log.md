@@ -97,3 +97,16 @@ Never record credentials, private keys, access tokens, customer personal data, o
 - Added MG-001 through MG-009 to zarid/implementation-backlog.md, covering market/CRM, sales, partner/agency, referral/commission, developer portal/sandbox, API/SDK/webhooks/certification, marketplace/grants, growth analytics and legal/privacy/claims controls.
 - MLM and commission activation remain gated; this backlog entry is planning only and does not authorize implementation or commercial launch.
 - Backlog commit: d34628da87f270af790820a45bfcc5dce711d1f8.
+
+
+## 2026-12-12 — Flutter mobile application static assessment added
+
+- Retrieved `final.zip` and `zarid-mobile.zip` from the user's Library; no re-upload was needed.
+- Reconfirmed canonical `final.zip` SHA-256 `2f8fd2ae59d2d87bf77f09026bdcb8db11d399523bf4df544d144a4e5a36dddf`; ZIP integrity passed.
+- Verified mobile archive SHA-256 `0db876c81a3cf52539aa1a460cf1cb91264cf7899e5cddaeec7728e69e33b971`; ZIP integrity passed.
+- Static inventory: 1,195 Dart files under `lib/`, approximately 235,261 Dart lines, with auth, wallet, deposits, withdrawals, transfers, market/trading, KYC, profile, support and notification feature areas.
+- Recorded release blockers: demo API/WebSocket origin in packaged config; Android INTERNET permission only in debug manifest; release build uses debug signing; placeholder refresh token persistence; sensitive user/auth response logging.
+- Compared route families against the canonical backend archive. Route artifacts exist, but endpoint-by-endpoint contract and deployed behavior remain unverified.
+- Added `mobile-application-assessment.md`, registered MOB-001 through MOB-006 in the implementation backlog, and added the mobile client/financial-authority boundary to target architecture.
+- Static inspection/documentation only. No app source, archive, database, customer data, wallet, ledger, canister, production config, service, external API or financial operation was changed. No release or deployment is authorized.
+- Assessment document commit: `91ba4e46c552c0834dfe62a4241e19dd0615b6a7`.
