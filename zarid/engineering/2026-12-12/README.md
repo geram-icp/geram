@@ -144,3 +144,5 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 
 - [Gateway Webhook Review 001](backend/D2-GATEWAY-WEBHOOK-REVIEW-001.md) — static inventory of 15 gateway directories, 12 webhook handlers and 15 verify handlers. Confirms P0 fail-open signature paths, 2Checkout client-status self-credit path, PayFast fail-open ITN validation, direct wallet balance mutations and amount/currency validation gaps. Paystack raw-body handling and Adyen status/credit atomicity are additional P1 findings.
 - No provider sandbox/live API call or payment operation was performed. Gateway routes remain NOT RELEASE READY pending source recovery, permanent fixes and provider-specific tests.
+
+- Gateway follow-up: the authenticated PayFast and Authorize.Net verify endpoints also trust caller-supplied status/local pending references without provider-authoritative server-side verification. See Addendum 1 in [Gateway Webhook Review 001](backend/D2-GATEWAY-WEBHOOK-REVIEW-001.md). The 2Checkout, PayFast and Authorize.Net customer-facing verify routes are all P0 self-credit blockers.
