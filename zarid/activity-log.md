@@ -121,3 +121,15 @@ Never record credentials, private keys, access tokens, customer personal data, o
 - Static archive findings remain release blockers; iOS release-specific configuration is pending dedicated inspection.
 - Documentation and design baseline only. No application source, API, database, customer data, wallet, ledger, canister, production configuration, running service, signing key, deployment or store submission was changed or authorized.
 - Unified architecture document commit: `5e9eb573c11f71fe570140590ef856e5ed3a36fc`.
+
+
+## 2026-12-12 — Integrated ZAR, ICP, GERAM and neobank execution program
+
+- Added `zarid/integrated-zar-icp-geram-neobank-execution-program.md` as the consolidated execution program for ZAR wallet, neobank-style partner services, ICP/ICRC infrastructure, GERAM/RWA, payments, markets, developer ecosystem and unified web/Android/iOS delivery.
+- Defined five gated phases, twelve integrated workstreams, P0–P3 priorities, product-domain scope, cross-client controls, partner/legal prerequisites, weekly dashboard measures and pilot acceptance criteria.
+- Linked the program from `zarid/implementation-backlog.md`; existing ZB, MOB, UNI, MG and TZA task identifiers remain authoritative.
+- Explicitly distinguished a neobank-style product proposition from licensed banking activity; no bank, deposit protection, insurance, backing, redemption, yield or investment claim is implied without enforceable evidence.
+- Reaffirmed CBI ZAR cash/banknote RSS-only reference rule, ICP mainnet hard stop, one-active-Spot-provider rule, ledger authority and separate approval for implementation and Production.
+- Documentation/planning only. No application source, API, database, customer funds, wallet, ledger, Canister, mainnet, Production configuration, running service, banking partner or external transaction was changed or activated.
+- Execution program commit: ce5002417afccc4299f7f723383e3f54f8db8b59.
+- Backlog link commit: c2cc2fe7cdd7dd99bf5ae0244753d1ed57006e25.
