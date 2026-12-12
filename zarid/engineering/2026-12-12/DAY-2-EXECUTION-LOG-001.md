@@ -68,3 +68,9 @@ No Production/server/database/customer/provider transaction/Mainnet/store action
 - Paystack signature is mandatory, but the inspected handler reconstructs `JSON.stringify(body)` instead of verifying preserved raw request bytes. dLocal/iPay88/Paytm/PayU have mandatory signature/checksum checks in the inspected route; this is not full provider compliance certification.
 - D2.4 acceptance tests were not run. No provider sandbox/live API, payment, refund or customer balance was touched. No code patch was applied.
 - D2.1/D2.2 remain BLOCKED by maintainable source provenance. D2.5 remains assessment/design only.
+
+## Gateway verify-endpoint follow-up — 2026-12-12
+
+- Additional P0 paths confirmed in the current archive: PayFast's authenticated return/verify endpoint trusts caller-supplied payment_status when signature is absent or optional and performs no server-side ITN validation; Authorize.Net's authenticated verify endpoint marks a pending transaction COMPLETED and calls wallet credit processing without a provider status query. See the addendum in [Gateway Webhook Review 001](backend/D2-GATEWAY-WEBHOOK-REVIEW-001.md).
+- The customer-facing verification paths for 2Checkout, PayFast and Authorize.Net must all be treated as P0 self-credit paths. Authentication is not payment proof.
+- D2.4 remains CONFIRMED STATIC P0 / REMEDIATION BLOCKED. Provider sandbox tests remain NOT RUN.
