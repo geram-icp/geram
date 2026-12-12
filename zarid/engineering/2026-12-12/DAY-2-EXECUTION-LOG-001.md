@@ -1,0 +1,42 @@
+# ZARID Day 2 Execution Log — 001
+
+**Date:** 2026-12-12  
+**Roadmap:** [Seven-Day Execution Roadmap](ZARID-7-DAY-EXECUTION-ROADMAP-v1.0.md)  
+**Detailed outcome:** [Day 2 Execution Report 001](DAY-2-EXECUTION-REPORT-001.md)  
+**Status:** PARTIAL / BLOCKED — source provenance and canonical Web binary access unresolved.
+
+## Execution summary
+
+Day 2 was advanced through repository discovery, source-provenance checks, threat-control definition, financial remediation contracts and regression-test planning. No backend source patch was made because the exact maintainable source revision matching the runtime could not be established.
+
+## Work-package status
+
+| ID | Status | Result |
+|---|---|---|
+| D2.1 Recover exact maintainable Backend source revision | BLOCKED | No matching source revision/repository or source-to-runtime provenance established. |
+| D2.2 Reproducible build in disposable environment | BLOCKED | D2.1 unresolved; historical `bundle` script reportedly deletes `dist`; no destructive build executed. |
+| D2.3 WebSocket authorization review | DESIGN PREPARED / REVALIDATION BLOCKED | Deny-by-default and per-resource authorization acceptance contract documented; canonical source not available for revalidation. |
+| D2.4 Gateway webhook integrity | DESIGN PREPARED / REVALIDATION BLOCKED | Mandatory raw-body signature, replay, idempotency, ledger atomicity and recovery requirements documented. |
+| D2.5 P0/P1 remediation and regression tests | DESIGN ONLY | Prioritized remediation/test matrix recorded; no source patch or test execution. |
+| D2.6 Financial mutation trace | PARTIAL / BLOCKED | Operation-level trace template and acceptance evidence defined; current handler-to-ledger paths not revalidated. |
+| D2.7 Vendor/provider/legal constraints | PARTIAL | Existing provider decisions preserved; no new eligibility or provider behavior inferred. |
+
+## Canonical Web ZIP access attempt
+
+- Dropbox shared link resolves to `/ZARID/TEMP-TRANSFER-20261212/final-zarid-offline-working.zip`.
+- Dropbox metadata reports 93,469,205 bytes, matching the expected byte count.
+- Dropbox `content_hash`: `441c585d0a4930670982545c58c868a8788c423ce1d458a46f145fc9453f88d6` (Dropbox content hash; **not** SHA-256).
+- Dropbox text extraction rejects the file because it exceeds the 5 MiB maximum.
+- Binary retrieval into the inspection environment was unsuccessful; no archive bytes were available for hashing/extraction.
+- Owner-provided SHA-256 `a6fd311d49fdf53cfb36f39c3e297cb58f0529ee2fc5002a1cd1dcbaadfad99d` remains UNVERIFIED.
+- No ZIP inventory, source inspection or patch was performed against this Web ZIP in this execution.
+
+## Repository discovery
+
+GitHub organization search returned three repositories: `geram-icp/geram`, `geram-icp/ZAR`, and `geram-icp/HamiFund`. The current `geram` repository is the engineering/documentation workspace. No exact maintainable Backend source revision matching the archived runtime was established. No repository was assumed to be the missing source.
+
+## Safety
+
+No Production/server/database/customer/provider transaction/Mainnet/store action. No backend source/runtime modification. No destructive build/clean. No secret values committed.
+
+**Day 2 closeout: NOT COMPLETE.** Continue only after canonical archive bytes and matching maintainable Backend source are available and verified.
