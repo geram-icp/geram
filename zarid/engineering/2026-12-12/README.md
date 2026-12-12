@@ -51,3 +51,12 @@ Do not use the former `final.zip` and `zarid-mobile.zip` as active development i
 - Do not run destructive backend clean/build commands until source provenance is established.
 - No production server changes, service restarts, migrations, provider transactions, Mainnet actions or app-store submissions without separate approval.
 - Each follow-up report must identify source paths, line ranges, evidence, tests, result, artifact hash and unresolved work.
+
+
+## Architecture and execution control (2026-12-12)
+
+- [ZARID Final Target Architecture v1.1](../../architecture/2026-12-12/ZARID-FINAL-ARCHITECTURE-v1.1.md) — consolidated English target architecture for all domains.
+- [Seven-Day Execution Roadmap v1.0](ZARID-7-DAY-EXECUTION-ROADMAP-v1.0.md) — gated daily plan for Web, Android, iOS, backend, financial integrity and release verification.
+- [Day 1 Execution Log 001](DAY-1-EXECUTION-LOG-001.md) — task-level execution status and evidence checklist.
+
+**Execution control:** Day 1 is IN PROGRESS. D1.1 (obtaining the exact archive bytes) is BLOCKED pending attachment of the two owner-designated ZIPs or an authorized raw-byte path. The previously recorded hashes remain owner-provided and have not been independently recomputed. Production and deployment remain unauthorized.
