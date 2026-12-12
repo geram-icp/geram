@@ -52,3 +52,11 @@ No Production/server/database/customer/provider transaction/Mainnet/store action
 - Detailed evidence: [HamiFund financial-core readiness review 001](hamifund-financial-core-readiness-review-001.md).
 - Read-only review only; no HamiFund source change, canister call/deployment, Mainnet, customer, wallet, ledger, provider, Production or database operation.
 - D2.1 ZARID Node backend source provenance remains BLOCKED; HamiFund is explicitly not a substitute.
+
+## Current working archive and backend review — 2026-12-12
+
+- The exact local `final-zarid-offline-working.zip` bytes are now available in the inspection runtime. Recomputed size **93,469,205 bytes** and SHA-256 `a6fd311d49fdf53cfb36f39c3e297cb58f0529ee2fc5002a1cd1dcbaadfad99d`; `unzip -t` PASS. This supersedes the earlier access-only limitation for this local archive copy. The current Dropbox object itself was not re-downloaded and byte-compared in this check.
+- Backend inventory: 215 TypeScript files outside `dist`, but only 2 under `backend/src/`; 1,940 compiled JS files under `dist`, including 1,617 compiled API route files and 39 compiled service files. The current source tree does not contain matching TypeScript route sources for the compiled route tree. Backend source/build provenance remains BLOCKED; no clean/build was run.
+- Confirmed static P0 findings in [Backend Day 2 review 001](backend/D2-BACKEND-SECURITY-FINANCIAL-REVIEW-001.md): unauthenticated WebSocket identity via caller-supplied `userId`; SPOT deposit marked COMPLETED before a wallet-credit call that throws because its required idempotency key is omitted; withdrawal approval response/state mismatch; Spot provider order submission before local reservation/debit; money-bearing DOUBLE fields; and LIKE-based idempotency lookup.
+- D2.3 is now CONFIRMED STATIC P0 against the current owner-designated archive, not merely a historical finding. D2.1/D2.2 remain BLOCKED. D2.4 gateway review is still OPEN and is not certified by this report. D2.5 remains design/assessment only; no source patch or test execution.
+- No source, database, server, Production, provider, wallet, ICP/Mainnet or app-store action was performed. No runtime exploit or live financial operation was attempted.
