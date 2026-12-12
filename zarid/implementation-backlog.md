@@ -31,7 +31,7 @@
 |---|---|---|---|---|---|
 | ZB-001 | Lock canonical archive identity | Confirmed path, size, SHA-256 and ZIP integrity; no repeat full review | Complete | P0 | DONE |
 | ZB-002 | Map deployed release to source provenance | Host release path, deployed version, source commit, build provenance, lockfile and artifact mapping | Authorized read-only audit | P0 | NOT STARTED |
-| ZB-003 | Map application modules and API surface | Existing archive paths mapped to frontend, backend, APIs, permissions and domains | Prior archive review; targeted lookups only | P0 | PARTIAL |
+| ZB-003 | Map application modules and API surface | Existing archive paths mapped to frontend, backend, APIs, permissions and domains | Prior archive review; targeted lookups only | P0 | IN PROGRESS |
 | ZB-004 | Trace balance mutation paths | Every deposit, withdrawal, transfer, trade, fee and adjustment code path; identify posting authority | ZB-002, ZB-003 | P0 | NOT STARTED |
 | ZB-005 | Establish ledger control assessment | Journal model, debit/credit invariants, reversals, idempotency, transaction states and audit trail | ZB-004 | P0 | NOT STARTED |
 | ZB-006 | Establish liability/asset reconciliation assessment | Customer liabilities vs bank, exchange, Canister and custodian assets; exception workflow | ZB-004, ZB-005 | P0 | NOT STARTED |
@@ -135,7 +135,7 @@ The evidence-based static assessment is maintained in [mobile-application-assess
 |---|---|---|---|---|
 | MOB-001 | Mobile environment and release packaging audit | Approved environment flavors/origins, merged Android manifest, release signing plan, app identity and iOS release configuration | P0 | BLOCKED — archive has demo API origin, INTERNET permission only in debug manifest, and debug signing for release |
 | MOB-002 | Authentication and session lifecycle | Exact backend token contract; real refresh-token handling; expiry/rotation/revocation; 401 concurrency; logout; secure storage and redacted logs | P0 | BLOCKED — placeholder refresh token and sensitive logging found |
-| MOB-003 | Mobile-to-backend API contract matrix | Every repository call mapped to exact backend method/path, request/response schema, auth, errors, pagination and idempotency | P0 | PLANNED |
+| MOB-003 | Mobile-to-backend API contract matrix | Every repository call mapped to exact backend method/path, request/response schema, auth, errors, pagination and idempotency | P0 | IN PROGRESS |
 | MOB-004 | Wallet and financial-flow safety | Wallet/deposit/withdraw/transfer state machines; authoritative ledger boundary; retry/idempotency; step-up authorization; reconciliation behavior | P0 | PLANNED |
 | MOB-005 | Build, test and release quality baseline | Flutter analyzer/build evidence, unit/widget/integration tests, device matrix, SBOM/dependency review and signed artifact provenance | P1 | PLANNED |
 | MOB-006 | ZAR/ICP mobile integration design | Approved ICRC contract, asset identity, account lifecycle, finality/recovery and ZAR user journey | P1 | PENDING APPROVAL |
@@ -148,7 +148,7 @@ The binding target is one ZARID product across `zarid.ir`, Android and iOS. Deta
 
 | ID | Task | Required deliverable / exit evidence | Priority | Status |
 |---|---|---|---|---|
-| UNI-001 | Cross-client source and runtime inventory | Trace web/mobile/backend modules, deployed provenance, API calls and data ownership | P0 | PLANNED |
+| UNI-001 | Cross-client source and runtime inventory | Trace web/mobile/backend modules, deployed provenance, API calls and data ownership | P0 | IN PROGRESS |
 | UNI-002 | Canonical API contract and code generation | Verified OpenAPI, shared schemas, Dart/TypeScript clients, contract diff and compatibility CI | P0 | PLANNED |
 | UNI-003 | Shared identity and device-session policy | One identity model; per-device sessions; MFA/recovery/refresh/revocation tests | P0 | PLANNED |
 | UNI-004 | Environment and app identity alignment | Dev/staging/prod configuration, ZARID app IDs/branding, deep links, signing and secure public config | P0 | BLOCKED pending approved identifiers and mobile release remediation |
@@ -169,3 +169,8 @@ The detailed execution program is maintained in [integrated-zar-icp-geram-neoban
 Immediate sequencing remains: UNI-001 + MOB-003; P0 operational/source/financial evidence; TZA-001 + TZA-002 + ZB-101; mobile auth/release remediation design; asset/treasury/reconciliation and ICP verification; then cross-client financial journey parity. Partner, legal and GERAM feasibility discovery may proceed in parallel without financial activation.
 
 Additional work-package IDs are intentionally not duplicated here: the existing ZB, MOB, UNI, MG and TZA registers remain the controlling task identifiers. Feature disposition must use KEEP, CORRECT, IMPROVE, BUILD, PENDING APPROVAL or DEFER, with exact archive and test evidence.
+
+
+## 16. Stage-zero initial execution evidence
+
+The initial static critical-path trace is recorded in [operations/stage-zero-initial-cross-client-api-trace.md](operations/stage-zero-initial-cross-client-api-trace.md). ZB-003, MOB-003 and UNI-001 are now IN PROGRESS. The report identifies an unmatched mobile refresh route, a registration referral-field contract inconsistency, sensitive mobile auth logging, a synthetic order fallback, and outstanding financial-ledger/runtime/web mapping work. These are archive-level findings only; none is a verified live Production defect until deployed provenance and runtime behavior are established.
