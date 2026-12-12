@@ -13,7 +13,7 @@ Under `opt/zarid-deploy/backend/dist/src/api/finance/deposit/fiat/`:
 - 15 gateway directories.
 - 12 `webhook.post.js` handlers.
 - 15 `verify.post.js` handlers.
-- 15 `status.get.js` handlers are not assumed; route presence varies by gateway.
+- 13 `status.get.js` handlers.
 - The scoped gateway set is: 2Checkout, Adyen, Authorize.Net, dLocal, eWAY, iPay88, Klarna, Mollie, PayFast, PayPal, Paysafe, Paystack, Paytm, PayU and Stripe.
 
 This is a static inventory of the archived route tree, not proof that every gateway is enabled or configured in any runtime.
