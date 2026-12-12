@@ -32,3 +32,8 @@ Per-entry manifest SHA-256: `c587bb37e0980566287097f5e541b0296839e4c0c9575a13cdb
 - Historical `zarid-mobile.zip` and canonical Web ZIP raw bytes were unavailable; no legacy delta or unified Day 1 closeout is claimed.
 - No Production/server/database/customer/provider/Mainnet/store action was performed.
 - Full CSV manifest and unified source patch are retained as separate local audit artifacts.
+
+
+## Source-link identity recheck
+
+- [Dropbox link identity check 001](DROPBOX-LINK-IDENTITY-001.md) — current shared link resolves to the canonical filename and matching 11,254,798-byte size. This metadata-only check does not replace the prior byte-level SHA-256 verification.
